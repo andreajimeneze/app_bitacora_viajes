@@ -11,6 +11,7 @@
     <color name="pendiente_card">#FFFBEB</color>
     <color name="texto_principal">#1F2937</color>
     <color name="texto_secundario">#6B7280</color>
-    <color name="mensaje_ppal">#4CCD59</color>
+    <color name="linea_gris">#CAC3C3</color>
+    <color name="mensaje_ppal">#D7F6DA</color>
     <color name="card_alert">#FEF2F2</color>
 </resources>

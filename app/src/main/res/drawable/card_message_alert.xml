@@ -4,7 +4,7 @@
 
     <solid android:color="@color/card_alert" />
     <stroke
-        android:width="2dp"/>
+        android:width="1dp"/>
     <corners android:radius="5dp" />
 
 </shape>
