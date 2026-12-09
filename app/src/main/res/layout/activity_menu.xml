@@ -97,31 +97,31 @@
 
         <Button
             android:layout_width="250sp"
-            android:layout_height="40sp"
-            android:layout_marginBottom="10sp"
+            android:layout_height="45sp"
+            android:layout_marginBottom="15sp"
             app:cornerRadius="8dp"
             android:text="VIAJES"
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
             android:layout_width="250sp"
-            android:layout_height="40sp"
-            android:layout_marginBottom="10sp"
+            android:layout_height="45sp"
+            android:layout_marginBottom="15sp"
             app:cornerRadius="8dp"
             android:text="CARGAS BENCINA"
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
             android:layout_width="250sp"
-            android:layout_height="40sp"
-            android:layout_marginBottom="10sp"
+            android:layout_height="45sp"
+            android:layout_marginBottom="15sp"
             app:cornerRadius="8dp"
             android:text="CLIENTES"
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
             android:layout_width="250sp"
-            android:layout_height="40sp"
+            android:layout_height="45sp"
             app:cornerRadius="8dp"
             android:text="REPORTES"
             android:backgroundTint="@color/verde_primario"/>

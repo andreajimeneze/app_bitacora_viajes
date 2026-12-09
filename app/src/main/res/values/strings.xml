@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">Rene Carreras</string>
+    <string name="title_activity_carga_bencina">CargaBencina</string>
 </resources>

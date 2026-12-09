@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Ui.ViajeFragment">
+
+    <LinearLayout
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/main"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_margin="20dp"
+        android:orientation="vertical"
+        tools:context=".Ui.ViajeActivity">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginTop="20sp"
+            android:text="Viaje"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="@color/texto_principal"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Al llegar"
+            android:textSize="22sp"
+            android:textStyle="normal"
+            android:textColor="@color/texto_principal"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="20dp"
+            android:layout_marginHorizontal="20dp"
+            android:background="@drawable/card_message_principal">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:layout_margin="20sp"
+                android:text="Juan Pérez - Avenida Francia con Colón
+Salida 10:38 - Km inicio 34"
+                android:textSize="18sp"
+                android:textStyle="normal" />
+
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:layout_marginStart="20sp"
+            android:layout_marginTop="20sp"
+            android:text="Km inicio (Odómetro)"
+            android:textSize="18sp"
+            android:textStyle="normal" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="20sp"
+            android:layout_marginEnd="20sp">
+
+            <AutoCompleteTextView
+                android:layout_width="250sp"
+                android:layout_height="45sp"
+                android:inputType="none"
+                android:paddingTop="16dp"
+                android:paddingBottom="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="fill"
+            android:layout_marginStart="20dp"
+            android:layout_marginEnd="20dp"
+            android:text="Recorrido 13,5 Km"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/texto_principal"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="start"
+            android:layout_marginStart="20sp"
+            android:layout_marginTop="20sp"
+            android:text="Precio cobrado"
+            android:textSize="18sp"
+            android:textStyle="normal" />
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:layout_width="match_parent"
+            android:layout_height="45sp"
+            android:layout_marginStart="20sp"
+            android:layout_marginEnd="20sp">
+
+            <AutoCompleteTextView
+                android:layout_width="250sp"
+                android:layout_height="match_parent"
+                android:inputType="none"
+                android:paddingTop="8dp"
+                android:paddingBottom="16dp" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start"
+                android:layout_marginStart="20sp"
+                android:layout_marginTop="20sp"
+                android:text="Forma de Pago"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <RadioGroup
+                android:id="@+id/rgFormaPago"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20sp"
+                android:orientation="vertical">
+
+                <RadioButton
+                    android:id="@+id/rbEfectivo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Efectivo"
+                    android:checked="true" />
+
+                <RadioButton
+                    android:id="@+id/rbTransferencia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Transferencia" />
+
+                <RadioButton
+                    android:id="@+id/rbCredito"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Crédito" />
+            </RadioGroup>
+        </LinearLayout>
+        <Button
+            android:layout_width="250sp"
+            android:layout_height="40sp"
+            android:layout_marginTop="40sp"
+            android:layout_gravity="center"
+            app:cornerRadius="8dp"
+            android:text="FINALIZAR VIAJE"
+            android:backgroundTint="@color/verde_primario"/>
+
+    </LinearLayout>
+
+</FrameLayout>

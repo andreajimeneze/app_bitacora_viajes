@@ -27,7 +27,6 @@
         android:textStyle="normal"
         android:textColor="@color/texto_principal"/>
 
-
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -51,7 +50,7 @@
     <AutoCompleteTextView
         android:id="@+id/autoCompleteTextView"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="50sp"
         android:inputType="none"
         android:paddingTop="16dp"
         android:paddingBottom="16dp" />
@@ -65,7 +64,6 @@
         android:checked="false"
         android:text="Viaje personal. Costo $ 0" />
 
-
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -75,13 +73,14 @@
         android:text="Destino"
         android:textSize="18sp"
         android:textStyle="normal" />
+
     <LinearLayout
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:orientation="horizontal">
     <com.google.android.material.textfield.TextInputLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="45sp"
         android:layout_marginStart="20sp"
         android:layout_marginEnd="20sp">
 
@@ -89,7 +88,7 @@
             android:layout_width="250sp"
             android:layout_height="match_parent"
             android:inputType="none"
-            android:paddingTop="16dp"
+            android:paddingTop="8dp"
             android:paddingBottom="16dp" />
 
     </com.google.android.material.textfield.TextInputLayout>
@@ -102,6 +101,7 @@
             android:backgroundTint="@color/verde_primario"/>
 
     </LinearLayout>
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -120,7 +120,7 @@
 
         <AutoCompleteTextView
             android:layout_width="250sp"
-            android:layout_height="match_parent"
+            android:layout_height="45sp"
             android:inputType="none"
             android:paddingTop="16dp"
             android:paddingBottom="16dp" />
@@ -145,6 +145,7 @@ se recalcula el aviso de bencina."
         android:layout_marginTop="60sp"
         android:layout_gravity="center"
         app:cornerRadius="8dp"
-        android:text="VIAJES"
+        android:text="INICIAR VIAJE"
         android:backgroundTint="@color/verde_primario"/>
+
 </LinearLayout>

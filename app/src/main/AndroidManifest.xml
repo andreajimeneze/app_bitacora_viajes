@@ -29,6 +29,24 @@
             android:name=".Ui.ViajeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Ui.CargaBencina"
+            android:exported="false"
+            android:label="@string/title_activity_carga_bencina"
+            android:theme="@style/Theme.ReneCarreras"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Ui.CargaBencinaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Ui.Reportes"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Ui.GastoClienteActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
