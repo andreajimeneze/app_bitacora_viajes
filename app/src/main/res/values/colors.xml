@@ -14,4 +14,5 @@
     <color name="linea_gris">#CAC3C3</color>
     <color name="mensaje_ppal">#D7F6DA</color>
     <color name="card_alert">#FEF2F2</color>
+    <color name="borde_rojo">#9A1717</color>
 </resources>
