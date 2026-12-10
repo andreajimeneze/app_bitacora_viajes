@@ -30,7 +30,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Ui.CargaBencina"
+            android:name=".Ui.CargaBencinaActivity"
             android:exported="false"
             android:label="@string/title_activity_carga_bencina"
             android:theme="@style/Theme.ReneCarreras"
@@ -53,6 +53,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".Ui.HistorialBencinaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".Ui.RegistroClientesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

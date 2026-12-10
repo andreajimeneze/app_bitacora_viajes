@@ -25,71 +25,74 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "rene_carreras", nu
     }
 
      fun createTable(db: SQLiteDatabase) {
-        db.execSQL(
+         db.execSQL(
             """ CREATE TABLE clientes (
-            id_cliente  INTEGER PRIMARY KEY AUTOINCREMENT,
-            nombre      TEXT NOT NULL,
-            direccion   TEXT,
-            telefono    TEXT
+                    id_cliente  INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nombre      TEXT NOT NULL,
+                    direccion   TEXT,
+                    telefono    TEXT NOT NULL
         );
         """.trimIndent()
         )
+
+         db.execSQL(
+             """
+                 CREATE TABLE metodo_pago (
+                     id_metodo       INTEGER PRIMARY KEY AUTOINCREMENT,
+                     nombre_metodo   TEXT NOT NULL   
+                 )
+             """.trimIndent()
+         )
 
         db.execSQL(
             """ CREATE TABLE viajes (
-            id_viaje         INTEGER PRIMARY KEY AUTOINCREMENT,
-            id_cliente       INTEGER NOT NULL,
-            km_inicio        REAL NOT NULL,
-            km_llegada       REAL NOT NULL,
-            horario_salida   TEXT NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS'
-            horario_llegada  TEXT NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS'
-            valor            INTEGER NOT NULL,
-            FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
-            CHECK (km_llegada >= km_inicio),
-            CHECK (horario_llegada >= horario_salida)
+                    id_viaje         INTEGER PRIMARY KEY AUTOINCREMENT,
+                    id_cliente       INTEGER NOT NULL,
+                    km_inicio        REAL NOT NULL,
+                    km_llegada       REAL NOT NULL,
+                    horario_salida   TEXT NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS'
+                    horario_llegada  TEXT NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS'
+                    valor            INTEGER NOT NULL,
+                FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
+                CHECK (km_llegada >= km_inicio),
+                CHECK (horario_llegada >= horario_salida)
         );
         """.trimIndent()
         )
 
+
          db.execSQL(
-             """  
-        CREATE TABLE pagos (
-            id_pago      INTEGER PRIMARY KEY AUTOINCREMENT,
-            id_cliente   INTEGER NOT NULL,
-            fecha_pago   TEXT NOT NULL,       -- 'YYYY-MM-DD'
+             """
+                 CREATE TABLE pagos_viaje (
+                    id_pago      INTEGER PRIMARY KEY AUTOINCREMENT,
+                    id_viaje     INTEGER NOT NULL,
+                    id_metodo    INTEGER NOT NULL,
+                    fecha_pago   TEXT NOT NULL,       -- 'YYYY-MM-DD'
                     monto        INTEGER NOT NULL,
-            FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente)
-        );
-        """.trimIndent()
-        )
-
-         db.execSQL(
-             """ 
-        CREATE TABLE cargas_bencina (
-            id_carga       INTEGER PRIMARY KEY AUTOINCREMENT,
-            fecha_hora     TEXT NOT NULL,     -- 'YYYY-MM-DD HH:MM:SS'
-            precio_litro   INTEGER NOT NULL,
-            valor_cargado  INTEGER NOT NULL
-        );
-        """.trimIndent()
-        )
-
-         db.execSQL(
-             """ 
-            CREATE INDEX idx_viajes_cliente_fecha ON viajes (id_cliente, horario_salida);
+                FOREIGN KEY (id_viaje) REFERENCES viajes(id_viaje),
+                FOREIGN KEY (id_metodo) REFERENCES metodo_pago(id_metodo)
+                     )
              """.trimIndent()
          )
 
          db.execSQL(
              """ 
-            CREATE INDEX idx_pagos_cliente_fecha  ON pagos (id_cliente, fecha_pago);
-             """.trimIndent()
-         )
+                CREATE TABLE cargas_bencina (
+                    id_carga       INTEGER PRIMARY KEY AUTOINCREMENT,
+                    fecha_hora     TEXT NOT NULL,     -- 'YYYY-MM-DD HH:MM:SS'
+                    precio_litro   INTEGER NOT NULL,
+                    valor_cargado  INTEGER NOT NULL
+                );
+        """.trimIndent()
+        )
+
+         db.execSQL("CREATE INDEX idx_viajes_cliente_fecha ON viajes (id_cliente, horario_salida)")
+         db.execSQL("CREATE INDEX idx_pagos_viaje_viaje ON pagos_viaje (id_viaje)")
+         db.execSQL("CREATE INDEX idx_pagos_viaje_fecha ON pagos_viaje (fecha_pago)")
+         db.execSQL("CREATE INDEX idx_cargas_fecha ON cargas_bencina (fecha_hora)")
 
          db.execSQL(
-             """ 
-            CREATE INDEX idx_cargas_fecha         ON cargas_bencina (fecha_hora);
-             """.trimIndent()
+             "INSERT INTO metodo_pago (id_metodo, nombre_metodo) VALUES (1, 'Efectivo'), (2, 'Transferencia')"
          )
 
     }

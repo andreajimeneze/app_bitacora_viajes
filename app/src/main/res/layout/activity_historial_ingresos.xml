@@ -68,7 +68,6 @@
             android:textStyle="bold"
             tools:text="Cobrado $ 84.000" />
 
-        <!-- Efectivo y Transferencia: se reparten el ancho -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -131,7 +130,7 @@
             </LinearLayout>
         </LinearLayout>
 
-        <!-- Por pagar -->
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -159,7 +158,7 @@
         </LinearLayout>
     </LinearLayout>
 
-    <!-- La lista ocupa el espacio que sobra y hace scroll sola -->
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvResumen"
         android:layout_width="match_parent"
@@ -167,7 +166,6 @@
         android:layout_marginTop="16dp"
         android:layout_weight="1" />
 
-    <!-- Botón fijo abajo -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnVolver"
         android:layout_width="match_parent"

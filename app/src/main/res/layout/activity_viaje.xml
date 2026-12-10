@@ -6,6 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
+    android:layout_margin="20dp"
     tools:context=".Ui.ViajeActivity">
 
     <TextView
@@ -23,7 +24,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:text="Agregar nuevo"
-        android:textSize="22sp"
+        android:textSize="20sp"
         android:textStyle="normal"
         android:textColor="@color/texto_principal"/>
 
@@ -98,7 +99,9 @@
             android:layout_marginBottom="10sp"
             app:cornerRadius="8dp"
             android:text="Mapa"
-            android:backgroundTint="@color/verde_primario"/>
+            android:textColor="@color/verde_primario"
+            android:textColorHighlight="@color/verde_primario"
+            android:backgroundTint="@color/white"/>
 
     </LinearLayout>
 
