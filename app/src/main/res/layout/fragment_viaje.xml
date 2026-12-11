@@ -69,7 +69,7 @@ Salida 10:38 - Km inicio 34"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="start"
-                    android:text="Km inicio (Odómetro)"
+                    android:text="Km llegada (Odómetro)"
                     android:textSize="18sp"
                     android:textStyle="normal" />
 

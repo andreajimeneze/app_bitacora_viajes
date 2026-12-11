@@ -44,7 +44,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Km inicio (Odómetro)"
+                android:text="Valor por litro"
                 android:textSize="16sp"
                 android:textStyle="normal" />
 
@@ -161,7 +161,7 @@
         android:layout_gravity="center"
         android:layout_marginTop="60sp"
         android:backgroundTint="@color/verde_primario"
-        android:text="FINALIZAR VIAJE"
+        android:text="Volver"
         app:cornerRadius="8dp" />
 
 </LinearLayout>
