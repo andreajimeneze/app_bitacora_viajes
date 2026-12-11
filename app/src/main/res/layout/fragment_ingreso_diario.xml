@@ -4,7 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_margin="20dp"
-    tools:context=".Ui.IngresoDiarioFragment">
+    tools:context=".ui.IngresoDiarioFragment">
 
 
     <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -13,7 +13,7 @@
         android:layout_height="match_parent"
         android:layout_margin="20dp"
         android:orientation="vertical"
-        tools:context=".Ui.ViajeActivity">
+        tools:context=".ui.ViajeActivity">
 
         <TextView
             android:layout_width="match_parent"

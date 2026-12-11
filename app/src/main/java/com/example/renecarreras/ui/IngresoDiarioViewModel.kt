@@ -1,4 +1,4 @@
-package com.example.renecarreras.Ui
+package com.example.renecarreras.ui
 
 import androidx.lifecycle.ViewModel
 

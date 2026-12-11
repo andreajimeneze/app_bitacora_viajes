@@ -12,7 +12,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ReneCarreras">
         <activity
-            android:name=".Ui.MainActivity"
+            android:name=".ui.MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
@@ -22,41 +22,41 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".Ui.MenuActivity"
+            android:name=".ui.MenuActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Ui.ViajeActivity"
+            android:name=".ui.ViajeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Ui.CargaBencinaActivity"
+            android:name=".ui.CargaBencinaActivity"
             android:exported="false"
             android:label="@string/title_activity_carga_bencina"
             android:theme="@style/Theme.ReneCarreras"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Ui.CargaBencinaActivity"
+            android:name=".ui.CargaBencinaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Ui.Reportes"
+            android:name=".ui.Reportes"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Ui.GastoClienteActivity"
+            android:name=".ui.GastoClienteActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Ui.HistorialIngresosActivity"
+            android:name=".ui.HistorialIngresosActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Ui.HistorialBencinaActivity"
+            android:name=".ui.HistorialBencinaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Ui.RegistroClientesActivity"
+            android:name=".ui.RegistroClientesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

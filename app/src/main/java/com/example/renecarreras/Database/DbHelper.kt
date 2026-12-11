@@ -37,6 +37,17 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "rene_carreras", nu
 
          db.execSQL(
              """
+                 CREATE TABLE usuario (
+                     id_usuario INTEGER PRIMARY KEY AUTOINCREMENT,
+                     nombre TEXT NOT NULL UNIQUE,
+                     password_hash TEXT NOT NULL,
+                     email TEXT NOT NULL
+                 )
+             """.trimIndent()
+         )
+
+         db.execSQL(
+             """
                  CREATE TABLE metodo_pago (
                      id_metodo       INTEGER PRIMARY KEY AUTOINCREMENT,
                      nombre_metodo   TEXT NOT NULL   
@@ -52,7 +63,7 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "rene_carreras", nu
                     km_llegada       REAL NOT NULL,
                     horario_salida   TEXT NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS'
                     horario_llegada  TEXT NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS'
-                    valor            INTEGER NOT NULL,
+                    precio           INTEGER NOT NULL,
                 FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
                 CHECK (km_llegada >= km_inicio),
                 CHECK (horario_llegada >= horario_salida)
@@ -81,7 +92,7 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "rene_carreras", nu
                     id_carga       INTEGER PRIMARY KEY AUTOINCREMENT,
                     fecha_hora     TEXT NOT NULL,     -- 'YYYY-MM-DD HH:MM:SS'
                     precio_litro   INTEGER NOT NULL,
-                    valor_cargado  INTEGER NOT NULL
+                    monto_cargado  INTEGER NOT NULL
                 );
         """.trimIndent()
         )

@@ -1,4 +1,4 @@
-package com.example.renecarreras.Ui
+package com.example.renecarreras.ui
 
 import androidx.fragment.app.viewModels
 import android.os.Bundle
@@ -8,13 +8,13 @@ import android.view.View
 import android.view.ViewGroup
 import com.example.renecarreras.R
 
-class IngresoDiarioFragment : Fragment() {
+class BencinaDiariaFragment : Fragment() {
 
     companion object {
-        fun newInstance() = IngresoDiarioFragment()
+        fun newInstance() = BencinaDiariaFragment()
     }
 
-    private val viewModel: IngresoDiarioViewModel by viewModels()
+    private val viewModel: BencinaDiariaViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -26,6 +26,6 @@ class IngresoDiarioFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        return inflater.inflate(R.layout.fragment_ingreso_diario, container, false)
+        return inflater.inflate(R.layout.fragment_bencina_diaria, container, false)
     }
 }
