@@ -1,139 +1,131 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:layout_margin="20dp"
     tools:context=".Ui.ViajeFragment">
 
-    <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:id="@+id/main"
+    <TextView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_margin="20dp"
-        android:orientation="vertical"
-        tools:context=".Ui.ViajeActivity">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:gravity="center"
+        android:text="Viaje"
+        android:textColor="@color/texto_principal"
+        android:textSize="24sp"
+        android:textStyle="bold" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20sp"
-            android:gravity="center"
-            android:text="Viaje"
-            android:textColor="@color/texto_principal"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="Al llegar"
+        android:textColor="@color/texto_principal"
+        android:textSize="20sp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center"
-            android:text="Al llegar"
-            android:textColor="@color/texto_principal"
-            android:textSize="20sp"
-            android:textStyle="normal" />
+    <!-- Lo que está dentro hace scroll -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="20dp"
-            android:layout_marginTop="20dp"
-            android:background="@drawable/card_message_principal"
-            android:orientation="horizontal">
+            android:orientation="vertical">
 
+            <!-- Datos del viaje en curso -->
             <TextView
+                android:id="@+id/tvDatosViaje"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_margin="20dp"
-                android:gravity="start"
-                android:text="Juan Pérez - Avenida Francia con Colón
-Salida 10:38 - Km inicio 34"
+                android:background="@drawable/card_message_principal"
+                android:padding="16dp"
+                android:textColor="@color/texto_principal"
                 android:textSize="18sp"
-                android:textStyle="normal" />
+                tools:text="Juan Pérez - Avenida Francia con Colón\nSalida 10:38 - Km inicio 34" />
 
-        </LinearLayout>
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal">
-
+            <!-- Títulos de Km llegada y Precio -->
             <LinearLayout
-                android:layout_width="0dp"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
                 android:layout_marginTop="20dp"
-                android:layout_marginStart="20dp">
+                android:gravity="bottom"
+                android:orientation="horizontal">
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:gravity="start"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
                     android:text="Km llegada (Odómetro)"
-                    android:textSize="18sp"
-                    android:textStyle="normal" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
-
-                    <AutoCompleteTextView
-                        android:layout_width="match_parent"
-                        android:layout_height="45dp"
-                        android:inputType="none"
-                        android:paddingTop="16dp"
-                        android:paddingBottom="16dp" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="fill"
-                    android:text="Recorrido 13,5 Km"
                     android:textColor="@color/texto_principal"
-                    android:textSize="14sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical"
-                android:layout_marginTop="20dp"
-                android:layout_marginStart="20sp">
-
+                    android:textSize="18sp" />
 
                 <TextView
-                    android:layout_width="match_parent"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
-                    android:gravity="start"
-                    android:text="Precio cobrado"
-                    android:textSize="18sp"
-                    android:textStyle="normal" />
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    android:text="Precio cobrado ($)"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <!-- Campos -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal">
 
                 <com.google.android.material.textfield.TextInputLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content">
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    app:hintEnabled="false">
 
-                    <AutoCompleteTextView
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etKmLlegada"
                         android:layout_width="match_parent"
-                        android:layout_height="45dp"
-                        android:inputType="none"
-                        android:paddingTop="8dp"
-                        android:paddingBottom="16dp" />
+                        android:layout_height="wrap_content"
+                        android:inputType="numberDecimal" />
+                </com.google.android.material.textfield.TextInputLayout>
 
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_weight="1"
+                    app:hintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etPrecio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number" />
                 </com.google.android.material.textfield.TextInputLayout>
             </LinearLayout>
-        </LinearLayout>
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="20dp"
-            android:orientation="vertical">
+            <TextView
+                android:id="@+id/tvRecorrido"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:textColor="@color/texto_principal"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="Recorrido 13,5 km"
+                tools:visibility="visible" />
 
             <!-- Forma de pago -->
             <TextView
@@ -141,86 +133,133 @@ Salida 10:38 - Km inicio 34"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="20dp"
                 android:text="Forma de pago"
+                android:textColor="@color/texto_principal"
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
+            <CheckBox
+                android:id="@+id/cbEfectivo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Efectivo" />
+
+            <CheckBox
+                android:id="@+id/cbTransferencia"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Transferencia" />
+
+            <CheckBox
+                android:id="@+id/cbCredito"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Crédito" />
+
+            <!-- Un bloque (título + campo) por método marcado.
+                 gone = oculto al ejecutar; tools:visibility = visible solo en el diseñador -->
             <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal">
-
-                <CheckBox
-                    android:id="@+id/cbEfectivo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Efectivo" />
-
-                <CheckBox
-                    android:id="@+id/cbTransferencia"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="16dp"
-                    android:text="Transferencia" />
-            </LinearLayout>
-
-            <!-- Un campo por método marcado: empiezan ocultos -->
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilMontoEfectivo"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:hint="Monto en efectivo"
-                android:visibility="gone"
-                app:prefixText="$ ">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etMontoEfectivo"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/tilMontoTransferencia"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:hint="Monto por transferencia"
-                android:visibility="gone"
-                app:prefixText="$ ">
-
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etMontoTransferencia"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:inputType="number" />
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <!-- Mensaje del crédito pendiente -->
-            <TextView
-                android:id="@+id/tvPendiente"
+                android:id="@+id/llMontoEfectivo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                android:textColor="@color/pendiente_texto"
-                android:textSize="16sp"
-                android:textStyle="bold"
+                android:orientation="vertical"
                 android:visibility="gone"
-                tools:text="Quedará pendiente (crédito): $ 70.000"
-                tools:visibility="visible" />
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Monto en efectivo ($)"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="18sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilMontoEfectivo"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    app:hintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etMontoEfectivo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/llMontoTransferencia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Monto por transferencia ($)"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="18sp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilMontoTransferencia"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    app:hintEnabled="false">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etMontoTransferencia"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="number" />
+                </com.google.android.material.textfield.TextInputLayout>
+            </LinearLayout>
+
+            <!-- Crédito: no se escribe, muestra lo que queda por pagar -->
+            <LinearLayout
+                android:id="@+id/llCredito"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Crédito pendiente"
+                    android:textColor="@color/pendiente_texto"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMontoCredito"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/pendiente_texto"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="$ 7.000" />
+            </LinearLayout>
         </LinearLayout>
+    </ScrollView>
 
-        <Button
-            android:layout_width="250sp"
-            android:layout_height="40sp"
-            android:layout_gravity="center"
-            android:layout_marginTop="40sp"
-            android:backgroundTint="@color/verde_primario"
-            android:text="FINALIZAR VIAJE"
-            app:cornerRadius="8dp" />
-
-    </LinearLayout>
-
-</FrameLayout>
+    <!-- Botón fijo abajo -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnFinalizar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="@color/verde_primario"
+        android:text="FINALIZAR VIAJE"
+        app:cornerRadius="8dp" />
+</LinearLayout>
