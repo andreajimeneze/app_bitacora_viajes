@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
@@ -22,7 +22,7 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginVertical="72dp"
+            android:layout_marginVertical="40dp"
             android:text="LOGIN - GESTIÓN VIAJES"
             android:textColor="@color/black"
             android:textSize="20sp"
@@ -165,9 +165,10 @@
             android:layout_width="250sp"
             android:layout_height="45sp"
             android:layout_marginVertical="60sp"
+            android:pointerIcon="hand"
             app:cornerRadius="8dp"
             android:text="INGRESAR"
             android:backgroundTint="@color/verde_primario"/>
 
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

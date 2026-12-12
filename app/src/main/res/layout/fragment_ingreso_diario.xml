@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:layout_margin="20dp"
-    tools:context=".ui.IngresoDiarioFragment">
+    android:orientation="vertical"
+    tools:context=".ui.ViajeActivity">
 
-
-    <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
-        android:id="@+id/main"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_margin="20dp"
-        android:orientation="vertical"
-        tools:context=".ui.ViajeActivity">
+        <include
+            layout="@layout/view_btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            />
 
         <TextView
             android:layout_width="match_parent"
@@ -164,4 +164,3 @@
             android:text="Volver"
             app:cornerRadius="8dp" />
     </LinearLayout>
-</FrameLayout>

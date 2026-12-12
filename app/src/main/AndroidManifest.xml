@@ -36,7 +36,7 @@
             android:theme="@style/Theme.ReneCarreras"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.Reportes"
+            android:name=".ui.ReportesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

@@ -96,6 +96,7 @@
         android:layout_gravity="center">
 
         <Button
+            android:id="@+id/btnViajes"
             android:layout_width="250sp"
             android:layout_height="45sp"
             android:layout_marginBottom="15sp"
@@ -104,6 +105,7 @@
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
+            android:id="@+id/btnBencina"
             android:layout_width="250sp"
             android:layout_height="45sp"
             android:layout_marginBottom="15sp"
@@ -112,6 +114,7 @@
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
+            android:id="@+id/btnClientes"
             android:layout_width="250sp"
             android:layout_height="45sp"
             android:layout_marginBottom="15sp"
@@ -120,6 +123,7 @@
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
+            android:id="@+id/btnReportes"
             android:layout_width="250sp"
             android:layout_height="45sp"
             app:cornerRadius="8dp"

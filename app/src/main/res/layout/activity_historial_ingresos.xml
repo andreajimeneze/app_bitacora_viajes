@@ -9,6 +9,12 @@
     android:padding="20dp"
     tools:context=".ui.HistorialIngresosActivity">
 
+    <include
+        layout="@layout/view_btn_back"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        />
+
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

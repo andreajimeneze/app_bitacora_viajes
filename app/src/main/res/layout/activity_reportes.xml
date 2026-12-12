@@ -5,14 +5,22 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:layout_margin="20dp"
     android:orientation="vertical"
-    tools:context=".ui.Reportes">
+    tools:context=".ui.ReportesActivity">
+
+
+    <include
+        layout="@layout/view_btn_back"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:layout_marginTop="20sp"
+        android:layout_marginTop="20dp"
         android:text="Reportes"
         android:textSize="24sp"
         android:textStyle="bold"
@@ -26,6 +34,7 @@
         android:layout_marginTop="100dp">
 
         <Button
+            android:id="@+id/btnViajes"
             android:layout_width="250sp"
             android:layout_height="45sp"
             android:layout_marginBottom="15sp"
@@ -34,6 +43,7 @@
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
+            android:id="@+id/btnClientes"
             android:layout_width="250sp"
             android:layout_height="45sp"
             android:layout_marginBottom="15sp"
@@ -42,6 +52,7 @@
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
+            android:id="@+id/btnBencina"
             android:layout_width="250sp"
             android:layout_height="45sp"
             app:cornerRadius="8dp"
