@@ -37,7 +37,7 @@ class MenuActivity : AppCompatActivity() {
         }
 
         btnBencina.setOnClickListener {
-            val intent = Intent(this, CargaBencina::class.java)
+            val intent = Intent(this, CargaBencinaActivity::class.java)
             startActivity(intent)
         }
 
