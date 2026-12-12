@@ -133,6 +133,18 @@
                     android:paddingBottom="0dp" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <TextView
+                android:id="@+id/tvError"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Mensaje error"
+                android:textColor="@color/pendiente_texto"
+                android:textStyle="bold"
+                android:textSize="15sp"
+                android:textAlignment="center"
+                android:visibility="gone"/>
+
         </LinearLayout>
 
         <TextView
@@ -149,6 +161,7 @@
             android:background="?attr/selectableItemBackground" />
 
         <Button
+            android:id="@+id/btnIngresar"
             android:layout_width="250sp"
             android:layout_height="45sp"
             android:layout_marginVertical="60sp"

@@ -1,13 +1,14 @@
-package com.example.renecarreras.Database
+package com.example.renecarreras.database
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DbHelper(context: Context) : SQLiteOpenHelper(context, "rene_carreras", null, 1){
+class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", null, 3){
 
     override fun onCreate(db: SQLiteDatabase) {
         createTable(db)
+        poblarBd(db)
     }
 
     override fun onUpgrade(
@@ -37,7 +38,7 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "rene_carreras", nu
 
          db.execSQL(
              """
-                 CREATE TABLE usuario (
+                 CREATE TABLE usuarios (
                      id_usuario INTEGER PRIMARY KEY AUTOINCREMENT,
                      nombre TEXT NOT NULL UNIQUE,
                      password_hash TEXT NOT NULL,
@@ -106,6 +107,14 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "rene_carreras", nu
              "INSERT INTO metodo_pago (id_metodo, nombre_metodo) VALUES (1, 'Efectivo'), (2, 'Transferencia')"
          )
 
+    }
+
+    fun poblarBd(db: SQLiteDatabase) {
+        db.execSQL(
+            """
+                INSERT INTO usuarios(nombre, password_hash, email) VALUES("rene", "admin1234", "rene_delgadom@hotmail.com");
+            """.trimIndent()
+        )
     }
 
 }

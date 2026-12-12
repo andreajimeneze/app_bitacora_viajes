@@ -36,10 +36,6 @@
             android:theme="@style/Theme.ReneCarreras"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.CargaBencinaActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".ui.Reportes"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
