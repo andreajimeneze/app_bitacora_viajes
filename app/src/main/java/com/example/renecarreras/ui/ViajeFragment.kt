@@ -7,6 +7,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import com.example.renecarreras.R
+import com.example.renecarreras.utils.configurarBtnBack
 
 class ViajeFragment : Fragment() {
 
@@ -27,5 +28,10 @@ class ViajeFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View {
         return inflater.inflate(R.layout.fragment_viaje, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        configurarBtnBack(view)
     }
 }
