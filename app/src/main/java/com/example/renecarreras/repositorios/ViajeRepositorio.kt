@@ -1,9 +1,13 @@
 package com.example.renecarreras.repositorios
 
+import android.content.ContentValues
 import com.example.renecarreras.database.DbHelper
 import com.example.renecarreras.modelos.ResumenIngresoDiario
+import com.example.renecarreras.modelos.Viaje
 
 class ViajeRepositorio(private val dbHelper: DbHelper) {
+    private val db get() = dbHelper.readableDatabase
+    private val dbEscritura get() = dbHelper.writableDatabase
 
     fun obtenerResumenDiarioViajesRepo(dia: String) : ResumenIngresoDiario? {
 
@@ -20,8 +24,6 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
             ORDER BY dia DESC
         """.trimIndent()
 
-        val db = dbHelper.readableDatabase
-
         return db.rawQuery(query, arrayOf(dia)).use { cursor ->
             if (cursor.moveToFirst()) {
 
@@ -36,4 +38,27 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
             }
         }
     }
+
+    fun crearNuevoViaje(viaje: Viaje) : Long {
+        val values = ContentValues().apply {
+            put("id_cliente", viaje.cliente.id.toString())
+            put("km_inicio", viaje.kmInicio.toString())
+            put("horario_salida", viaje.horarioSalida)
+        }
+
+        return dbEscritura.insertOrThrow("viajes", null, values)
+    }
+
+
+fun cerrarViaje(viaje: Viaje) {
+    val values = ContentValues().apply {
+        put("km_llegada", viaje.kmLlegada)
+        put("horario_llegada", viaje.horarioLlegada)
+        put("precio", viaje.precio)
+    }
+
+    val filas = dbEscritura.update("viajes", values, "id_viaje = ?", arrayOf(viaje.id.toString()))
+    check(filas < 0) { "Viaje no encontrado" }
+}
+
 }

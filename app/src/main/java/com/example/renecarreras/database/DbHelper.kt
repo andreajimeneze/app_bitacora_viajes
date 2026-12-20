@@ -4,7 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", null, 3){
+class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", null, 4){
 
     override fun onCreate(db: SQLiteDatabase) {
         createTable(db)
@@ -62,10 +62,10 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", n
                     id_viaje         INTEGER PRIMARY KEY AUTOINCREMENT,
                     id_cliente       INTEGER NOT NULL,
                     km_inicio        REAL NOT NULL,
-                    km_llegada       REAL NOT NULL,
+                    km_llegada       REAL,
                     horario_salida   TEXT NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS'
-                    horario_llegada  TEXT NOT NULL,   -- 'YYYY-MM-DD HH:MM:SS'
-                    precio           INTEGER NOT NULL,
+                    horario_llegada  TEXT,   -- 'YYYY-MM-DD HH:MM:SS'
+                    precio           INTEGER,
                 FOREIGN KEY (id_cliente) REFERENCES clientes(id_cliente),
                 CHECK (km_llegada >= km_inicio),
                 CHECK (horario_llegada >= horario_salida)
