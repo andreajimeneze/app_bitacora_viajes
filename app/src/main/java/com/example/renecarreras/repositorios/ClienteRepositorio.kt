@@ -1,14 +1,71 @@
 package com.example.renecarreras.repositorios
 
+import android.content.ContentValues
 import com.example.renecarreras.database.DbHelper
 import com.example.renecarreras.modelos.Cliente
 import com.example.renecarreras.modelos.GastoCliente
 import com.example.renecarreras.modelos.ResumenCliente
-import com.example.renecarreras.modelos.ResumenIngresoDiario
 
 
 class ClienteRepositorio(private val dbHelper: DbHelper) {
 
+    private val db get() = dbHelper.readableDatabase
+    private val dbEscritura get() = dbHelper.writableDatabase
+
+    fun crearClienteRepo(cliente: Cliente) : Long {
+        val values = ContentValues().apply {
+            put("nombre", cliente.nombre)
+            put("direccion", cliente.direccion)
+            put("telefono", cliente.telefono)
+        }
+
+        return dbEscritura.insertOrThrow("clientes", null, values)
+    }
+
+
+    fun obtenerClientePorNombre(nombreCliente: String) : Cliente? {
+        val query = """
+            SELECT id_cliente, nombre, direccion, telefono FROM clientes
+            WHERE nombre = ?
+        """.trimIndent()
+
+        return db.rawQuery(query, arrayOf(nombreCliente)).use { cursor ->
+            if(cursor.moveToFirst()) {
+                 Cliente(
+                     id = cursor.getLong(cursor.getColumnIndexOrThrow("id_cliente")),
+                     nombre = cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                     direccion = cursor.getString(cursor.getColumnIndexOrThrow("direccion")),
+                     telefono = cursor.getString(cursor.getColumnIndexOrThrow("telefono"))
+                 )
+            } else {
+                null
+            }
+        }
+    }
+    fun obtenerClientesRepo() : List<Cliente> {
+
+        val listaClientes = mutableListOf<Cliente>()
+
+        val query = """
+            SELECT id_cliente, nombre, direccion, telefono
+            FROM clientes
+            WHERE estado = 1
+        """.trimIndent()
+
+        db.rawQuery(query, null).use { cursor ->
+            while (cursor.moveToNext()) {
+                listaClientes.add(
+                    Cliente(
+                        id = cursor.getLong(cursor.getColumnIndexOrThrow("id_cliente")),
+                        nombre = cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                        direccion = cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                        telefono = cursor.getString(cursor.getColumnIndexOrThrow("telefono"))
+                    )
+                )
+            }
+            return listaClientes
+        }
+    }
     fun obtenerGastosClientesRepo(cliente: Cliente, mes: String) : List<GastoCliente> {
         val listasGastosClientes = mutableListOf<GastoCliente>()
 
@@ -35,8 +92,6 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
             AND strftime('%Y-%m', v.horario_salida) = ?
                 GROUP BY cl.id_cliente, strftime('%Y-%m', v.horario_salida)
         """.trimIndent()
-
-        val db = dbHelper.readableDatabase
 
         db.rawQuery(query, arrayOf(cliente.id.toString(), mes)).use{ cursor ->
             while (cursor.moveToNext()) {
@@ -73,8 +128,6 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
             WHERE cl.id_cliente = ?
             ORDER BY v.horario_salida DESC
         """.trimIndent()
-
-        val db = dbHelper.readableDatabase
 
         db.rawQuery(query, arrayOf(cliente.id.toString())).use { cursor ->
             while(cursor.moveToNext()) {

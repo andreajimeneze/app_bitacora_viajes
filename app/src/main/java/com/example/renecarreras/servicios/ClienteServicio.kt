@@ -7,6 +7,20 @@ import com.example.renecarreras.repositorios.ClienteRepositorio
 
 class ClienteServicio(private val repositorio: ClienteRepositorio) {
 
+    fun registrarCliente(cliente: Cliente) : Long  {
+
+        val clienteBd = repositorio.obtenerClientePorNombre(cliente.nombre)
+
+        if(clienteBd != null ) {
+            throw IllegalArgumentException("Cliente ya existe")
+        }
+        return repositorio.crearClienteRepo(cliente)
+    }
+
+    fun obtenerClientes() : List<Cliente> {
+        return repositorio.obtenerClientesRepo()
+    }
+
     fun obtenerGastoCliente(cliente: Cliente, mes: String) : List<GastoCliente> {
         return repositorio.obtenerGastosClientesRepo(cliente, mes)
     }

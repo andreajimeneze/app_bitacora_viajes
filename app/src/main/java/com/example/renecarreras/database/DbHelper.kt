@@ -31,7 +31,8 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", n
                     id_cliente  INTEGER PRIMARY KEY AUTOINCREMENT,
                     nombre      TEXT NOT NULL,
                     direccion   TEXT,
-                    telefono    TEXT NOT NULL
+                    telefono    TEXT NOT NULL,
+                    INTEGER NOT NULL DEFAULT 1 CHECK (estado IN (0, 1))
         );
         """.trimIndent()
         )

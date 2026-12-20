@@ -20,6 +20,8 @@ import com.example.renecarreras.database.DbHelperObject
 import com.example.renecarreras.repositorios.BencinaRepositorio
 import com.example.renecarreras.servicios.BencinaServicio
 import com.example.renecarreras.utils.configurarBtnBack
+import com.example.renecarreras.utils.configurarContenedorMensaje
+import com.example.renecarreras.utils.mostrarMensaje
 
 class CargaBencinaActivity : AppCompatActivity() {
     private val viewModel: BencinaDiariaViewModel by viewModels()
@@ -52,7 +54,8 @@ class CargaBencinaActivity : AppCompatActivity() {
             val montoCarga = datoMontoCarga.text.toString().trim().toIntOrNull()
             var proximaCarga = datoKmProximaCarga.text.toString().trim().toIntOrNull()
 
-            val hayDatos = datoPrecioLitro.text.isNotBlank() || datoMontoCarga.text.isNotBlank() || datoKmProximaCarga.text.isNotBlank()
+            val hayDatos =
+                datoPrecioLitro.text.isNotBlank() || datoMontoCarga.text.isNotBlank() || datoKmProximaCarga.text.isNotBlank()
 
             if (!hayDatos) {
                 cajaMensaje.visibility = View.GONE
@@ -60,11 +63,14 @@ class CargaBencinaActivity : AppCompatActivity() {
 
             } else {
                 if (montoCarga != null && montoCarga > 0 && precio != null && precio > 0 && proximaCarga != null) {
-                    val kmPorMil= proximaCarga.toDouble() /montoCarga * 1000
+                    val kmPorMil = proximaCarga.toDouble() / montoCarga * 1000
                     litros = montoCarga.toDouble() / precio
 
-                    mostrarMensaje(mensajeKmLt, "Estimado: ${"%.2f".format(kmPorMil)} km por litro.\nPuedes modificarlo.")
-                    mostrarMensaje(mensaje, "Recuerda volver el odómetro a 0." )
+                    mostrarMensaje(
+                        mensajeKmLt,
+                        "Estimado: ${"%.2f".format(kmPorMil)} km por litro.\nPuedes modificarlo."
+                    )
+                    mostrarMensaje(mensaje, "Recuerda volver el odómetro a 0.")
                     configurarContenedorMensaje(cajaMensaje, R.drawable.card_message_principal)
                 }
             }
@@ -99,13 +105,5 @@ class CargaBencinaActivity : AppCompatActivity() {
             }
         }
     }
-    private fun mostrarMensaje(caja: TextView, texto:String) {
-        caja.text = texto
-        caja.visibility = View.VISIBLE
-    }
 
-    fun configurarContenedorMensaje(caja:View, atributo:Int) {
-        caja.setBackgroundResource(atributo)
-        caja.visibility = View.VISIBLE
-    }
 }
