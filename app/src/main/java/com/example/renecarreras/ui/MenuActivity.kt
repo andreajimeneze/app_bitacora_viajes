@@ -3,6 +3,7 @@ package com.example.renecarreras.ui
 import android.content.Intent
 import android.os.Bundle
 import android.widget.Button
+import android.widget.LinearLayout
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -21,10 +22,16 @@ class MenuActivity : AppCompatActivity() {
             insets
         }
 
+        val proximaCarga = intent.getIntExtra("proxima_carga", 0)
+        val litros = intent.getDoubleExtra("litros", 0.0)
+
         val btnViajes = findViewById<Button>(R.id.btnViajes)
         val btnClientes = findViewById<Button>(R.id.btnClientes)
         val btnBencina = findViewById<Button>(R.id.btnBencina)
         val btnReportes = findViewById<Button>(R.id.btnReportes)
+        val mensajeBencina = findViewById<LinearLayout>(R.id.llAlertaBencina)
+
+
 
         btnViajes.setOnClickListener {
             val intent = Intent(this, ViajeActivity::class.java)

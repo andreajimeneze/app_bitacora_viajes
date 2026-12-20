@@ -20,12 +20,14 @@
         android:textColor="@color/texto_principal"/>
 
     <LinearLayout
+        android:id="@+id/llAlertaBencina"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
         android:layout_marginTop="20sp"
         android:background="@drawable/card_border_rounded"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:visibility="visible">
 
         <LinearLayout
             android:layout_width="wrap_content"

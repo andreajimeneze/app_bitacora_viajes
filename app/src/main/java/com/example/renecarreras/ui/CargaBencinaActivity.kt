@@ -1,7 +1,6 @@
 package com.example.renecarreras.ui
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
@@ -13,7 +12,6 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
@@ -22,7 +20,6 @@ import com.example.renecarreras.database.DbHelperObject
 import com.example.renecarreras.repositorios.BencinaRepositorio
 import com.example.renecarreras.servicios.BencinaServicio
 import com.example.renecarreras.utils.configurarBtnBack
-import com.google.android.material.textfield.TextInputLayout
 
 class CargaBencinaActivity : AppCompatActivity() {
     private val viewModel: BencinaDiariaViewModel by viewModels()
@@ -41,6 +38,7 @@ class CargaBencinaActivity : AppCompatActivity() {
             insets
         }
 
+        var litros = 0.0
         val datoPrecioLitro = findViewById<AutoCompleteTextView>(R.id.datoPrecioLitro)
         val datoMontoCarga = findViewById<AutoCompleteTextView>(R.id.datoMontoCarga)
         val datoKmProximaCarga = findViewById<AutoCompleteTextView>(R.id.datoProximaCarga)
@@ -63,9 +61,7 @@ class CargaBencinaActivity : AppCompatActivity() {
             } else {
                 if (montoCarga != null && montoCarga > 0 && precio != null && precio > 0 && proximaCarga != null) {
                     val kmPorMil= proximaCarga.toDouble() /montoCarga * 1000
-                    val litros = montoCarga.toDouble() / precio
-
-                    viewModel.litros = litros
+                    litros = montoCarga.toDouble() / precio
 
                     mostrarMensaje(mensajeKmLt, "Estimado: ${"%.2f".format(kmPorMil)} km por litro.\nPuedes modificarlo.")
                     mostrarMensaje(mensaje, "Recuerda volver el odómetro a 0." )
@@ -89,12 +85,15 @@ class CargaBencinaActivity : AppCompatActivity() {
 
                 return@setOnClickListener
             } else {
-                val ok = servicio.cargarBencina(precio, montoCarga)
+                val ok = servicio.cargarBencinaRepo(precio, montoCarga)
 
                 if (ok) {
                     viewModel.proximaCarga = proximaCarga ?: 0
+                    viewModel.litros = litros
                     Toast.makeText(this, "Carga registrada exitosamente", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this, MenuActivity::class.java)
+                    intent.putExtra("proxima_carga", viewModel.proximaCarga)
+                    intent.putExtra("litros", viewModel.litros)
                     startActivity(intent)
                 }
             }
