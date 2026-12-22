@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:layout_margin="20dp"
-    tools:context=".ui.ViajeFragment">
+    tools:context=".ui.CierreViajeActivity">
 
     <include
         layout="@layout/view_btn_back"
@@ -133,128 +133,159 @@
                 tools:text="Recorrido 13,5 km"
                 tools:visibility="visible" />
 
-            <!-- Forma de pago -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:text="Forma de pago"
-                android:textColor="@color/texto_principal"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <CheckBox
-                android:id="@+id/cbEfectivo"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Efectivo" />
-
-            <CheckBox
-                android:id="@+id/cbTransferencia"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Transferencia" />
-
-            <CheckBox
-                android:id="@+id/cbCredito"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Crédito" />
-
-            <!-- Un bloque (título + campo) por método marcado.
-                 gone = oculto al ejecutar; tools:visibility = visible solo en el diseñador -->
             <LinearLayout
-                android:id="@+id/llMontoEfectivo"
+                android:id="@+id/llCajaMensaje"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_margin="20dp"
+                android:background="@drawable/card_message_alert"
+                android:gravity="center"
                 android:orientation="vertical"
-                android:visibility="gone"
-                tools:visibility="visible">
+                android:visibility="gone">
 
                 <TextView
-                    android:layout_width="wrap_content"
+                    android:id="@+id/tvMensaje"
+                    android:layout_width="250dp"
                     android:layout_height="wrap_content"
-                    android:text="Monto en efectivo ($)"
-                    android:textColor="@color/texto_principal"
-                    android:textSize="18sp" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilMontoEfectivo"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    app:hintEnabled="false">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etMontoEfectivo"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="number" />
-                </com.google.android.material.textfield.TextInputLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/llMontoTransferencia"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="vertical"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Monto por transferencia ($)"
-                    android:textColor="@color/texto_principal"
-                    android:textSize="18sp" />
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/tilMontoTransferencia"
-                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    app:hintEnabled="false">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:id="@+id/etMontoTransferencia"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:inputType="number" />
-                </com.google.android.material.textfield.TextInputLayout>
-            </LinearLayout>
-
-            <!-- Crédito: no se escribe, muestra lo que queda por pagar -->
-            <LinearLayout
-                android:id="@+id/llCredito"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:visibility="gone"
-                tools:visibility="visible">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="Crédito pendiente"
+                    android:layout_margin="10dp"
+                    android:gravity="center_horizontal"
+                    android:text="Km llegada y precio cobrado son obligatorios"
                     android:textColor="@color/pendiente_texto"
-                    android:textSize="18sp"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    />
+
+            </LinearLayout>
+            <!-- Forma de pago -->
+            <LinearLayout
+                android:id="@+id/formaPago"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="Forma de pago"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="16sp"
                     android:textStyle="bold" />
 
-                <TextView
-                    android:id="@+id/tvMontoCredito"
+                <CheckBox
+                    android:id="@+id/cbEfectivo"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/pendiente_texto"
-                    android:textSize="20sp"
-                    android:textStyle="bold"
-                    tools:text="$ 7.000" />
+                    android:text="Efectivo" />
+
+                <CheckBox
+                    android:id="@+id/cbTransferencia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Transferencia" />
+
+                <CheckBox
+                    android:id="@+id/cbCredito"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Crédito" />
+
+                <!-- Un bloque (título + campo) por método marcado.
+                 gone = oculto al ejecutar; tools:visibility = visible solo en el diseñador -->
+                <LinearLayout
+                    android:id="@+id/llMontoEfectivo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Monto en efectivo ($)"
+                        android:textColor="@color/texto_principal"
+                        android:textSize="18sp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilMontoEfectivo"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etMontoEfectivo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/llMontoTransferencia"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Monto por transferencia ($)"
+                        android:textColor="@color/texto_principal"
+                        android:textSize="18sp" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilMontoTransferencia"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        app:hintEnabled="false">
+
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etMontoTransferencia"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+
+                <!-- Crédito: no se escribe, muestra lo que queda por pagar -->
+                <LinearLayout
+                    android:id="@+id/llCredito"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Crédito pendiente"
+                        android:textColor="@color/pendiente_texto"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvMontoCredito"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/pendiente_texto"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        tools:text="$ 7.000" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
@@ -267,5 +298,6 @@
         android:layout_marginTop="16dp"
         android:backgroundTint="@color/verde_primario"
         android:text="FINALIZAR VIAJE"
-        app:cornerRadius="8dp" />
+        app:cornerRadius="8dp"
+        android:clickable="false"/>
 </LinearLayout>

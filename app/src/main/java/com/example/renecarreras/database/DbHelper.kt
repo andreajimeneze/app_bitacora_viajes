@@ -4,7 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", null, 4){
+class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", null, 7){
 
     override fun onCreate(db: SQLiteDatabase) {
         createTable(db)
@@ -18,7 +18,7 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", n
     ) {
 
         val table = listOf(
-            "clientes", "viajes", "pagos", "cargas_bencina"
+            "clientes", "usuarios", "metodo_pago", "viajes", "pagos_viaje", "cargas_bencina"
         )
 
         table.forEach { tabla -> db.execSQL("DROP TABLE IF EXISTS $tabla") }
@@ -32,7 +32,7 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", n
                     nombre      TEXT NOT NULL,
                     direccion   TEXT,
                     telefono    TEXT NOT NULL,
-                    INTEGER NOT NULL DEFAULT 1 CHECK (estado IN (0, 1))
+                    estado NOT NULL DEFAULT 1 CHECK (estado IN (0, 1))
         );
         """.trimIndent()
         )

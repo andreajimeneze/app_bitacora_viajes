@@ -1,13 +1,16 @@
 package com.example.renecarreras.modelos
 
 data class Viaje(
-    val id: Long = 0,
-    val cliente: Cliente,
-    val kmInicio: Double,
-    val kmLlegada: Double,
-    val horarioSalida: String,
-    val horarioLlegada: String,
-    val precio: Int
+    var idViaje: Long = 0,
+    var cliente: Cliente,
+    var kmInicio: Double,
+    var kmLlegada: Double? = null,
+    var horarioSalida: String,
+    var horarioLlegada: String? = null,
+    var precio: Int? = null
 ) {
-    val KmRecorridos get() = kmLlegada - kmInicio
+    val KmRecorridos: Double?
+        get() = kmLlegada?.let {
+            it - kmInicio
+        }
 }

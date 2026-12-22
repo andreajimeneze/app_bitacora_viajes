@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:layout_margin="20dp"
-    tools:context=".ui.ViajeActivity">
+    tools:context=".ui.InicioViajeActivity">
 
 
     <include
@@ -56,7 +56,7 @@
     style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
 
     <AutoCompleteTextView
-        android:id="@+id/autoCompleteTextView"
+        android:id="@+id/autoClientes"
         android:layout_width="match_parent"
         android:layout_height="50sp"
         android:inputType="none"
@@ -95,7 +95,7 @@
         <AutoCompleteTextView
             android:layout_width="250sp"
             android:layout_height="match_parent"
-            android:inputType="none"
+            android:inputType="text"
             android:paddingTop="8dp"
             android:paddingBottom="16dp" />
 
@@ -129,9 +129,10 @@
         android:layout_marginEnd="20sp">
 
         <AutoCompleteTextView
+            android:id="@+id/autoKmInicio"
             android:layout_width="250sp"
             android:layout_height="45sp"
-            android:inputType="none"
+            android:inputType="numberDecimal"
             android:paddingTop="16dp"
             android:paddingBottom="16dp" />
 
@@ -149,7 +150,32 @@ se recalcula el aviso de bencina."
         android:textStyle="normal"
         android:textColor="@color/texto_principal"/>
 
+    <LinearLayout
+        android:id="@+id/llCajaMensaje"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="20dp"
+        android:background="@drawable/card_message_alert"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvMensaje"
+            android:layout_width="250dp"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:gravity="center_horizontal"
+            android:text="Debe ingresar los datos solicitados"
+            android:textColor="@color/gasto_texto"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            />
+
+    </LinearLayout>
+
     <Button
+        android:id="@+id/btnIniciarViaje"
         android:layout_width="250sp"
         android:layout_height="40sp"
         android:layout_marginTop="60sp"

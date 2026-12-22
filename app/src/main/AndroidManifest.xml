@@ -26,7 +26,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.ViajeActivity"
+            android:name=".ui.InicioViajeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.CierreViajeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

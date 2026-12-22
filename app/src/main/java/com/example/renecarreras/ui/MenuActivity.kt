@@ -9,7 +9,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.renecarreras.R
-import com.example.renecarreras.modelos.CargaBencina
 
 class MenuActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,7 +33,7 @@ class MenuActivity : AppCompatActivity() {
 
 
         btnViajes.setOnClickListener {
-            val intent = Intent(this, ViajeActivity::class.java)
+            val intent = Intent(this, InicioViajeActivity::class.java)
             startActivity(intent)
         }
 
