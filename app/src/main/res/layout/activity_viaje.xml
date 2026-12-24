@@ -96,8 +96,7 @@
             android:layout_width="250sp"
             android:layout_height="match_parent"
             android:inputType="text"
-            android:paddingTop="8dp"
-            android:paddingBottom="16dp" />
+            android:padding="14dp" />
 
     </com.google.android.material.textfield.TextInputLayout>
         <Button
@@ -133,8 +132,7 @@
             android:layout_width="250sp"
             android:layout_height="45sp"
             android:inputType="numberDecimal"
-            android:paddingTop="16dp"
-            android:paddingBottom="16dp" />
+            android:padding="14dp" />
 
     </com.google.android.material.textfield.TextInputLayout>
 

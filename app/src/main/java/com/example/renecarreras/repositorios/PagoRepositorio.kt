@@ -26,20 +26,15 @@ class PagoRepositorio(private val dbHelper: DbHelper) {
 
         val db = dbHelper.writableDatabase
 
-        db.transaction {
-            try {
-                val ids = pagos.map { pagoViaje ->
-                    val values = ContentValues().apply {
-                        put("id_viaje", viaje.idViaje)
-                        put("id_metodo", pagoViaje.metodo.id)
-                        put("fecha_pago", pagoViaje.fechaPago)
-                        put("monto", pagoViaje.monto)
-                    }
-                    insertOrThrow("pagos_viaje", null, values)
+        return db.transaction {
+            pagos.map { pagoViaje ->
+                val values = ContentValues().apply {
+                    put("id_viaje", viaje.idViaje)
+                    put("id_metodo", pagoViaje.metodo.id)
+                    put("fecha_pago", pagoViaje.fechaPago)
+                    put("monto", pagoViaje.monto)
                 }
-                return ids
-
-            } finally {
+                insertOrThrow("pagos_viaje", null, values)
             }
         }
     }

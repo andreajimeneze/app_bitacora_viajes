@@ -66,7 +66,8 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
             return listaClientes
         }
     }
-    fun obtenerGastosClientesRepo(cliente: Cliente, mes: String) : List<GastoCliente> {
+    fun obtenerGastosClientesRepo(cliente: Cliente?, mes: String) : List<GastoCliente> {
+        if (cliente == null) return emptyList()
         val listasGastosClientes = mutableListOf<GastoCliente>()
 
         val query = """
@@ -82,10 +83,10 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
             LEFT JOIN (
                 SELECT pv.id_viaje,
                 SUM(pv.monto) AS total,
-                SUM(CASE WHEN m.nombre_metodo = 'efectivo' THEN pv.monto END) AS efectivo,
-                SUM(CASE WHEN m.nombre_metodo = 'transferencia' THEN pv.monto END) AS transferencia
+                SUM(CASE WHEN m.nombre_metodo = 'Efectivo' THEN pv.monto END) AS efectivo,
+                SUM(CASE WHEN m.nombre_metodo = 'Transferencia' THEN pv.monto END) AS transferencia
                 FROM pagos_viaje pv
-                JOIN metodos_pago m ON m.id_metodo = pv.id_metodo
+                JOIN metodo_pago m ON m.id_metodo = pv.id_metodo
                 GROUP BY pv.id_viaje
             ) p ON p.id_viaje = v.id_viaje
             WHERE cl.id_cliente = ? 

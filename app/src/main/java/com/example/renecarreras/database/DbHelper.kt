@@ -4,7 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", null, 7){
+class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", null, 8){
 
     override fun onCreate(db: SQLiteDatabase) {
         createTable(db)
@@ -104,9 +104,7 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", n
          db.execSQL("CREATE INDEX idx_pagos_viaje_fecha ON pagos_viaje (fecha_pago)")
          db.execSQL("CREATE INDEX idx_cargas_fecha ON cargas_bencina (fecha_hora)")
 
-         db.execSQL(
-             "INSERT INTO metodo_pago (id_metodo, nombre_metodo) VALUES (1, 'Efectivo'), (2, 'Transferencia')"
-         )
+
 
     }
 
@@ -115,7 +113,12 @@ class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", n
             """
                 INSERT INTO usuarios(nombre, password_hash, email) VALUES("rene", "admin1234", "rene_delgadom@hotmail.com");
             """.trimIndent()
+
         )
+        db.execSQL(
+            """
+                INSERT INTO metodo_pago (nombre_metodo) VALUES ("Efectivo"), ("Transferencia");
+            """.trimIndent())
     }
 
 }

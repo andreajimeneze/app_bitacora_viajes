@@ -67,10 +67,11 @@ class CierreViajeActivity : AppCompatActivity() {
             }
         }
 
-        kmLlegada.doAfterTextChanged { cambiar() }
-        precio.doAfterTextChanged { cambiar() }
 
         btnFinalizar.setOnClickListener {
+            kmLlegada.doAfterTextChanged { cambiar() }
+            precio.doAfterTextChanged { cambiar() }
+
             val datoKmLlegada = kmLlegada.text.toString().trim().toDoubleOrNull()
             val datoPrecio = precio.text.toString().trim().toIntOrNull()
             val horarioLLegada = formatearFechaHora()
@@ -122,13 +123,16 @@ class CierreViajeActivity : AppCompatActivity() {
                 fun agregarPago(
                     check: CheckBox,
                     campo: TextInputEditText,
-                    metodo: MetodoPago
+                    metodo: MetodoPago,
+                    pagos: MutableList<PagoViaje>
                 ): Boolean {
+                    campo.error = null
                     if (!check.isChecked) return true
+
                     val monto = campo.text.toString().trim().toIntOrNull()
 
-                    if (monto == null) {
-                        campo.error = "Debes ingresar un monto"
+                    if (monto == null || monto <= 0) {
+                        campo.error = "Debes ingresar un monto mayor a 0"
                         return false
                     }
                     pagos.add(
@@ -142,18 +146,12 @@ class CierreViajeActivity : AppCompatActivity() {
                     return true
                 }
 
-                if (!agregarPago(
-                        checkEfectivo,
-                        datoEfectivo,
-                        MetodoPago(1, "Efectivo")
-                    )
-                ) return@setOnClickListener
-                if (!agregarPago(
-                        checkTransf,
-                        datoTransf,
-                        MetodoPago(2, "Transferencia")
-                    )
-                ) return@setOnClickListener
+                val efectivoOk =
+                    agregarPago(checkEfectivo, datoEfectivo, MetodoPago(1, "Efectivo"), pagos)
+                val transfOk =
+                    agregarPago(checkTransf, datoTransf, MetodoPago(2, "Transferencia"), pagos)
+
+                if (!efectivoOk || !transfOk) return@setOnClickListener
 
 
                 if (pagos.isNotEmpty()) {

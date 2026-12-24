@@ -17,6 +17,7 @@ import com.example.renecarreras.modelos.Cliente
 import com.example.renecarreras.repositorios.ClienteRepositorio
 import com.example.renecarreras.servicios.ClienteServicio
 import com.example.renecarreras.utils.configurarBtnBack
+import com.example.renecarreras.utils.mayusculasIniciales
 import com.google.android.material.textfield.TextInputLayout
 
 class RegistroClientesActivity : AppCompatActivity() {
@@ -44,8 +45,10 @@ class RegistroClientesActivity : AppCompatActivity() {
         val btnRegistrar = findViewById<Button>(R.id.btnCarga)
 
         btnRegistrar.setOnClickListener {
-            val nombreCliente = nombre.text.toString().trim()
-            val direccionCliente = direccion.text.toString().trim()
+            val inputNombreCliente = nombre.text.toString().trim()
+            val nombreCliente = mayusculasIniciales(inputNombreCliente)
+            val inputDireccion = direccion.text.toString().trim()
+            val direccionCliente = mayusculasIniciales(inputDireccion)
             val telefonoCliente = telefono.text.toString().trim()
 
             if(nombreCliente.isBlank() || telefonoCliente.isBlank()) {
