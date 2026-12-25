@@ -9,19 +9,19 @@ import java.util.*
 
 class BencinaServicio(private val repositorio: BencinaRepositorio) {
 
-    fun cargarBencinaRepo(precioLitro: Int?, montoCargado: Int?) : Boolean {
+    fun cargarBencina(precioLitro: Int?, montoCargado: Int?) : Boolean {
 
         // Validar que los valores no sean nulos y sean mayores a cero
         if (precioLitro == null || montoCargado == null || precioLitro <= 0 || montoCargado <= 0) return false
 
         val ahora = SimpleDateFormat("yyyy-MM-dd HH-mm-ss", Locale.US).format(Date())
 
-        repositorio.guardarCarga(CargaBencina(fechaHora = ahora, precioLitro = precioLitro, montoCargado = montoCargado))
+        repositorio.guardarCargaRepo(CargaBencina(fechaHora = ahora, precioLitro = precioLitro, montoCargado = montoCargado))
         return true
     }
 
-    fun calcularGastoRepo(fecha: String) : GastoBencina {
-        val cargas = repositorio.obtenerCargasPorMes(fecha)
+    fun calcularGasto(mes: String) : GastoBencina {
+        val cargas = repositorio.obtenerCargasPorMesRepo().filter { it.fechaHora.startsWith(mes) }
 
         return GastoBencina(
             total = cargas.sumOf { it.montoCargado },
@@ -29,16 +29,16 @@ class BencinaServicio(private val repositorio: BencinaRepositorio) {
         )
     }
 
-    fun obtenerGastosMesRepo(fecha: String) : List<CargaBencina> {
-        return repositorio.obtenerCargasPorMes(fecha.take(7))
+    fun obtenerGastosMes(mes: String) : List<CargaBencina> {
+        return repositorio.obtenerCargasPorMesRepo().filter { it.fechaHora.startsWith(mes) }
     }
 
-    fun obtenerGastosDiaRepo(fecha: String) : List<CargaBencina> {
-        return repositorio.obtenerCargasPorMes(fecha).filter { it.fechaHora.startsWith(fecha.take(10)) }
+    fun obtenerGastosDia(fecha: String) : List<CargaBencina> {
+        return repositorio.obtenerCargasPorMesRepo().filter { it.fechaHora.startsWith(fecha.take(10)) }
     }
 
-    fun resumenDiarioRepo(fecha: String) : List<ResumenBencinaDia> {
-        val cargas = repositorio.obtenerCargasPorMes(fecha)
+    fun resumenDiario() : List<ResumenBencinaDia> {
+        val cargas = repositorio.obtenerCargasPorMesRepo()
         val dias = cargas.map { it.fechaHora.take(10) }.distinct()
 
         val resumen = mutableListOf<ResumenBencinaDia>()

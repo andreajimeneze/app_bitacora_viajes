@@ -23,7 +23,7 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
     }
 
 
-    fun obtenerClientePorNombre(nombreCliente: String) : Cliente? {
+    fun obtenerClientePorNombreRepo(nombreCliente: String) : Cliente? {
         val query = """
             SELECT id_cliente, nombre, direccion, telefono FROM clientes
             WHERE nombre = ?

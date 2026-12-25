@@ -28,8 +28,8 @@
     <com.google.android.material.textfield.TextInputLayout
         android:id="@+id/tilMes"
         style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
-        android:layout_width="180dp"
-        android:layout_height="40dp"
+        android:layout_width="240dp"
+        android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:layout_marginTop="16dp"
         android:hint="Mes">
@@ -85,6 +85,7 @@
                 android:gravity="center">
 
                 <TextView
+                    android:id="@+id/tvGastado"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="$ 254.500"
@@ -108,6 +109,7 @@
                 android:gravity="center">
 
                 <TextView
+                    android:id="@+id/tvTransacciones"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="11"
@@ -124,6 +126,18 @@
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
+    <TextView
+        android:id="@+id/txtSinCargas"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="40dp"
+        android:text="No existen cargas actualmente"
+        android:textColor="@color/black"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:visibility="gone"/>
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvResumen"
         android:layout_width="match_parent"

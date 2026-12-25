@@ -10,6 +10,6 @@ class LoginServicio(private val repositorio: LoginRepositorio) {
             return null
         }
 
-        return repositorio.loguearUsuario(nombre, password)
+        return repositorio.loguearUsuarioRepositorio(nombre, password)
     }
 }

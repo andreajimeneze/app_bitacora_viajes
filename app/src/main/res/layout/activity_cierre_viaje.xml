@@ -185,13 +185,7 @@
                     android:layout_height="wrap_content"
                     android:text="Transferencia" />
 
-                <CheckBox
-                    android:id="@+id/cbCredito"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Crédito" />
-
-                <!-- Un bloque (título + campo) por método marcado.
+                <!-- Un bloque (título + campo) por méthodo marcado.
                  gone = oculto al ejecutar; tools:visibility = visible solo en el diseñador -->
                 <LinearLayout
                     android:id="@+id/llMontoEfectivo"
@@ -255,36 +249,6 @@
                             android:layout_height="wrap_content"
                             android:inputType="number" />
                     </com.google.android.material.textfield.TextInputLayout>
-                </LinearLayout>
-
-                <!-- Crédito: no se escribe, muestra lo que queda por pagar -->
-                <LinearLayout
-                    android:id="@+id/llCredito"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:visibility="gone"
-                    tools:visibility="visible">
-
-                    <TextView
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="Crédito pendiente"
-                        android:textColor="@color/pendiente_texto"
-                        android:textSize="18sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tvMontoCredito"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/pendiente_texto"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        tools:text="$ 7.000" />
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>

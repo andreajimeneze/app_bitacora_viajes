@@ -4,7 +4,7 @@ import com.example.renecarreras.database.DbHelper
 import com.example.renecarreras.modelos.Usuario
 
 class LoginRepositorio(private val dbHelper: DbHelper) {
-    fun loguearUsuario(nombre: String, passwordHash: String) : Usuario? {
+    fun loguearUsuarioRepositorio(nombre: String, passwordHash: String) : Usuario? {
         val sql =
             """
                 SELECT id_usuario, nombre, email FROM usuarios

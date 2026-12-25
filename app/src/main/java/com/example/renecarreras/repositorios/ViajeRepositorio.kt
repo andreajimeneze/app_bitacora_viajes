@@ -40,7 +40,7 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
         }
     }
 
-    fun crearNuevoViaje(viaje: Viaje): Long {
+    fun crearNuevoViajeRepositorio(viaje: Viaje): Long {
         val values = ContentValues().apply {
             put("id_cliente", viaje.cliente.id.toString())
             put("km_inicio", viaje.kmInicio.toString())
@@ -51,7 +51,7 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
     }
 
 
-    fun cerrarViaje(idViaje: Long, kmLlegada: Double?, horarioLlegada: String?, precio: Int?) {
+    fun cerrarViajeRepositorio(idViaje: Long, kmLlegada: Double?, horarioLlegada: String?, precio: Int?) {
         val values = ContentValues().apply {
             put("km_llegada", kmLlegada)
             put("horario_llegada", horarioLlegada)
@@ -62,7 +62,7 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
         check(filas > 0) { "Viaje no encontrado" }
     }
 
-    fun obtenerViaje(idViaje: Long): Viaje? {
+    fun obtenerViajeRepositorio(idViaje: Long): Viaje? {
         val query = """
             SELECT cl.id_cliente, cl.nombre, cl.telefono, v.km_inicio, v.km_llegada, v.horario_salida, v.horario_llegada, v.precio
             FROM viajes v

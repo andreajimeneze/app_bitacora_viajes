@@ -26,8 +26,14 @@ fun formatearFechaIso(fecha: Date = Date()): String = formatear(PATRON_FECHA_ISO
 
 fun formatearHora(fecha: Date? = Date()): String = formatear(PATRON_HORA, fecha)
 
-fun formatearFecha(fecha: Date = Date()): String = formatear(PATRON_FECHA, fecha)
 
+fun formatearFecha(fechaHora: String): String {
+    val entrada = SimpleDateFormat("yyyy-MM-dd", Locale.US)
+    val salida = SimpleDateFormat("dd/MM/yyyy", Locale.US)
+
+    val fecha = entrada.parse(fechaHora) ?: return fechaHora
+    return salida.format(fecha)
+}
 fun parsearFecha(texto: String): Date? {
     val limpio = texto.trim()
     if (limpio.isEmpty()) return null

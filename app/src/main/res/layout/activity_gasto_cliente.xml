@@ -101,6 +101,20 @@
                     android:textStyle="bold"
                     tools:text="$ 154.000" />
 
+                <LinearLayout
+                    android:id="@+id/llCobrado"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:text="Cobrado "/>
+
                 <TextView
                     android:id="@+id/tvCobrado"
                     android:layout_width="wrap_content"
@@ -108,7 +122,9 @@
                     android:layout_marginTop="16dp"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    tools:text="Cobrado $ 84.000" />
+                    tools:text="$ 84.000" />
+
+                </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -171,6 +187,7 @@
                     </LinearLayout>
                 </LinearLayout>
                 <LinearLayout
+                    android:id="@+id/llPorPagar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
@@ -199,85 +216,106 @@
 
             </LinearLayout>
 
+            <!-- Forma de pago -->
             <LinearLayout
+                android:id="@+id/formaPago"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20sp"
-                android:orientation="horizontal"
-                android:visibility="visible">
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:visibility="gone">
 
-                <LinearLayout
+                <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:layout_marginTop="20dp"
+                    android:text="Forma de pago"
+                    android:textColor="@color/texto_principal"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <CheckBox
+                    android:id="@+id/cbEfectivo"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Efectivo" />
+
+                <CheckBox
+                    android:id="@+id/cbTransferencia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Transferencia" />
+
+                <!-- Un bloque (título + campo) por méthodo marcado.
+                 gone = oculto al ejecutar; tools:visibility = visible solo en el diseñador -->
+                <LinearLayout
+                    android:id="@+id/llMontoEfectivo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
 
                     <TextView
-                        android:layout_width="match_parent"
+                        android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="20sp"
-                        android:layout_marginTop="20sp"
-                        android:gravity="start"
-                        android:text="Pago"
-                        android:textSize="18sp"
-                        android:textStyle="normal" />
+                        android:text="Monto en efectivo ($)"
+                        android:textColor="@color/texto_principal"
+                        android:textSize="18sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilMontoEfectivo"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
                         android:layout_width="match_parent"
-                        android:layout_height="45sp"
-                        android:layout_marginStart="20sp"
-                        android:layout_marginEnd="20sp">
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        app:hintEnabled="false">
 
-                        <AutoCompleteTextView
-                            android:layout_width="150sp"
-                            android:layout_height="match_parent"
-                            android:inputType="none"
-                            android:paddingTop="8dp"
-                            android:paddingBottom="16dp" />
-
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etMontoEfectivo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:inputType="number" />
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
 
                 <LinearLayout
-                    android:layout_width="wrap_content"
+                    android:id="@+id/llMontoTransferencia"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical">
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
 
                     <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="20sp"
-                        android:layout_marginTop="20sp"
-                        android:gravity="start"
-                        android:text="Forma de Pago"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
-
-                    <RadioGroup
-                        android:id="@+id/rgFormaPago"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="20sp"
-                        android:orientation="vertical">
+                        android:text="Monto por transferencia ($)"
+                        android:textColor="@color/texto_principal"
+                        android:textSize="18sp" />
 
-                        <RadioButton
-                            android:id="@+id/rbEfectivo"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:checked="true"
-                            android:text="Efectivo" />
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilMontoTransferencia"
+                        style="@style/Widget.Material3.TextInputLayout.OutlinedBox.Dense"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        app:hintEnabled="false">
 
-                        <RadioButton
-                            android:id="@+id/rbTransferencia"
-                            android:layout_width="wrap_content"
+                        <com.google.android.material.textfield.TextInputEditText
+                            android:id="@+id/etMontoTransferencia"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:text="Transferencia" />
-                    </RadioGroup>
+                            android:inputType="number" />
+                    </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </ScrollView>
 
     <Button
+        android:id="@+id/btnRegistrarPago"
         android:layout_width="250sp"
         android:layout_height="40sp"
         android:layout_gravity="center"

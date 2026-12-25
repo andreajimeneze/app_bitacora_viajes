@@ -9,7 +9,7 @@ class ClienteServicio(private val repositorio: ClienteRepositorio) {
 
     fun registrarCliente(cliente: Cliente) : Long  {
 
-        val clienteBd = repositorio.obtenerClientePorNombre(cliente.nombre)
+        val clienteBd = repositorio.obtenerClientePorNombreRepo(cliente.nombre)
 
         if(clienteBd != null ) {
             throw IllegalArgumentException("Cliente ya existe")

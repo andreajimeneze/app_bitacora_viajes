@@ -91,7 +91,7 @@ class CargaBencinaActivity : AppCompatActivity() {
 
                 return@setOnClickListener
             } else {
-                val ok = servicio.cargarBencinaRepo(precio, montoCarga)
+                val ok = servicio.cargarBencina(precio, montoCarga)
 
                 if (ok) {
                     viewModel.proximaCarga = proximaCarga ?: 0

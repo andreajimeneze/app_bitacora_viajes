@@ -1,5 +1,6 @@
 package com.example.renecarreras.servicios
 
+import com.example.renecarreras.modelos.MetodoPago
 import com.example.renecarreras.modelos.PagoViaje
 import com.example.renecarreras.modelos.Viaje
 import com.example.renecarreras.repositorios.PagoRepositorio
@@ -12,7 +13,7 @@ class PagoServicio(private val repositorio : PagoRepositorio) {
         require(pagosViaje.all { it.monto > 0 }) { "Cada pago debe ser mayor a 0"}
 
         viaje.precio?.let { precio ->
-            val pagado = repositorio.totalPagado(idViaje = viaje.idViaje)
+            val pagado = repositorio.totalPagadoRepositorio(idViaje = viaje.idViaje)
             val nuevo = pagosViaje.sumOf { it.monto }
             val deuda = precio - pagado
 
@@ -23,5 +24,10 @@ class PagoServicio(private val repositorio : PagoRepositorio) {
         }
 
         return repositorio.registrarPagoRepositorio(pagosViaje, viaje)
+    }
+
+    fun registrarPagoDeuda(idCliente: Long, pagos: List<Pair<MetodoPago, Int>>, fechaPago: String) {
+
+        return repositorio.registrarPagoDeudaRepositorio(idCliente, pagos, fechaPago)
     }
 }
