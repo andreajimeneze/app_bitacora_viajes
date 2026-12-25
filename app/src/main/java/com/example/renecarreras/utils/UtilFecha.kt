@@ -11,7 +11,7 @@ private const val PATRON_HORA = "HH:mm"
 private const val PATRON_FECHA = "dd/MM/yyyy"
 
 private fun formatear(patron: String, fecha: Date?): String =
-    SimpleDateFormat(patron, Locale.US).format(fecha)
+    if(fecha != null) SimpleDateFormat(patron, Locale.US).format(fecha) else ""
 
 private fun parsear(texto: String, patron: String): Date? {
     val sdf = SimpleDateFormat(patron, Locale.US).apply { isLenient = false }

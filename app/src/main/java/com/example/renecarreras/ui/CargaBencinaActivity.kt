@@ -24,7 +24,6 @@ import com.example.renecarreras.utils.configurarContenedorMensaje
 import com.example.renecarreras.utils.mostrarMensaje
 
 class CargaBencinaActivity : AppCompatActivity() {
-    private val viewModel: BencinaDiariaViewModel by viewModels()
     private val dbHelper by lazy { DbHelperObject.get(this) }
     private val servicio by lazy { BencinaServicio(BencinaRepositorio(dbHelper)) }
 
@@ -94,12 +93,10 @@ class CargaBencinaActivity : AppCompatActivity() {
                 val ok = servicio.cargarBencina(precio, montoCarga)
 
                 if (ok) {
-                    viewModel.proximaCarga = proximaCarga ?: 0
-                    viewModel.litros = litros
                     Toast.makeText(this, "Carga registrada exitosamente", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this, MenuActivity::class.java)
-                    intent.putExtra("proxima_carga", viewModel.proximaCarga)
-                    intent.putExtra("litros", viewModel.litros)
+                    intent.putExtra("proxima_carga", proximaCarga)
+                    intent.putExtra("litros",litros)
                     startActivity(intent)
                 }
             }

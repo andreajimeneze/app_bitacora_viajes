@@ -56,6 +56,10 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".ui.BencinaDiariaActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ui.RegistroClientesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

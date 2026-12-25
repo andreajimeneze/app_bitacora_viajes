@@ -7,18 +7,10 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.renecarreras.R
-import com.example.renecarreras.modelos.CargaBencina
-import com.example.renecarreras.modelos.ResumenBencinaDia
 import com.example.renecarreras.utils.formatearFecha
-import com.example.renecarreras.utils.parsearFecha
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
-class BencinaAdapter(
-    private val dias: List<ResumenBencinaDia> = emptyList(),
-    private val onItemClick: ((ResumenBencinaDia) -> Unit)? = null
-) : RecyclerView.Adapter<BencinaAdapter.BencinaViewHolder>() {
+class BencinaAdapter(private val pantalla: HistorialBencinaActivity) :
+    RecyclerView.Adapter<BencinaAdapter.BencinaViewHolder>() {
     class BencinaViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
         val tvFecha: TextView = itemView.findViewById(R.id.tvFecha)
@@ -32,7 +24,7 @@ class BencinaAdapter(
         viewType: Int
     ): BencinaViewHolder {
         val vista = LayoutInflater.from(parent.context)
-            .inflate(R.layout.item_historial_bencina, parent, false)
+            .inflate(R.layout.item_recycler_view, parent, false)
 
         return BencinaViewHolder(vista)
     }
@@ -41,18 +33,18 @@ class BencinaAdapter(
         holder: BencinaViewHolder,
         position: Int
     ) {
-        val dia = dias[position]
-        val fechaFormateada = formatearFecha(dia.fechaHora)
+        val item = pantalla.items[position]
+        val fechaFormateada = formatearFecha(item.fecha)
         holder.tvFecha.text = fechaFormateada
-        holder.tvMonto.text = dia.total.toString()
-        holder.tvDetalle.text = "${dia.cantidad} cargas - ${dia.litros} litros"
-        
+        holder.tvMonto.text = item.monto.toString()
+        holder.tvDetalle.text = item.detalle
+
         holder.itemView.setOnClickListener {
-            onItemClick?.invoke(dia)
+            pantalla.onItemClick(item)
         }
     }
 
     override fun getItemCount(): Int {
-        return dias.size
+        return pantalla.items.size
     }
 }

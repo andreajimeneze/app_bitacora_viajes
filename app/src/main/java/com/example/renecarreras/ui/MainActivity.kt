@@ -57,10 +57,8 @@ class MainActivity : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            if(usuario != null) {
-                val intent = Intent(this, MenuActivity::class.java)
-                startActivity(intent)
-            }
+            val intent = Intent(this, MenuActivity::class.java)
+            startActivity(intent)
         }
     }
 }

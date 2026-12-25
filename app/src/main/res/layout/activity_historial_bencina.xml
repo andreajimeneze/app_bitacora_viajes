@@ -133,11 +133,12 @@
         android:layout_marginStart="40dp"
         android:layout_marginTop="32dp"
         android:layout_marginEnd="40dp"
-        android:text="No existen cargas actualmente"
+        android:text="No existen cargas este mes"
         android:textColor="@color/black"
         android:textSize="16sp"
         android:textStyle="bold"
         android:visibility="gone"/>
+
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvResumen"
         android:layout_width="match_parent"

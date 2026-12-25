@@ -1,9 +1,11 @@
 package com.example.renecarreras.servicios
 
+import android.util.Log
 import com.example.renecarreras.modelos.CargaBencina
 import com.example.renecarreras.modelos.GastoBencina
 import com.example.renecarreras.modelos.ResumenBencinaDia
 import com.example.renecarreras.repositorios.BencinaRepositorio
+import com.example.renecarreras.utils.formatearFecha
 import java.text.SimpleDateFormat
 import java.util.*
 
@@ -14,7 +16,7 @@ class BencinaServicio(private val repositorio: BencinaRepositorio) {
         // Validar que los valores no sean nulos y sean mayores a cero
         if (precioLitro == null || montoCargado == null || precioLitro <= 0 || montoCargado <= 0) return false
 
-        val ahora = SimpleDateFormat("yyyy-MM-dd HH-mm-ss", Locale.US).format(Date())
+        val ahora = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())
 
         repositorio.guardarCargaRepo(CargaBencina(fechaHora = ahora, precioLitro = precioLitro, montoCargado = montoCargado))
         return true
@@ -58,4 +60,9 @@ class BencinaServicio(private val repositorio: BencinaRepositorio) {
         return resumen.reversed()
     }
 
+    fun resumenAnioActual() : GastoBencina? {
+        val anioActual = Calendar.getInstance().get(Calendar.YEAR).toString()
+        Log.d("BENCINA", "anio=$anioActual resultado=${repositorio.obtenerCargaAnual(anioActual)}")
+        return repositorio.obtenerCargaAnual(anioActual)
+    }
 }

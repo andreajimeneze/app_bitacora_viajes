@@ -25,7 +25,6 @@ import com.example.renecarreras.utils.formatearFechaHora
 
 class InicioViajeActivity : AppCompatActivity() {
 
-    private val viewModel: ViajeViewModel by viewModels()
     private val dbHelper by lazy { DbHelperObject.get(this) }
     private val servicioCliente by lazy { ClienteServicio(ClienteRepositorio(dbHelper)) }
     private val servicio by lazy { ViajeServicio(ViajeRepositorio(dbHelper)) }
