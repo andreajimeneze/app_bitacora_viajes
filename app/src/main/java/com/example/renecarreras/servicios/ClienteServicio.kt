@@ -1,8 +1,8 @@
 package com.example.renecarreras.servicios
 
 import com.example.renecarreras.modelos.Cliente
-import com.example.renecarreras.modelos.GastoCliente
-import com.example.renecarreras.modelos.ResumenCliente
+import com.example.renecarreras.modelos.DetalleCliente
+import com.example.renecarreras.modelos.ViajeCliente
 import com.example.renecarreras.repositorios.ClienteRepositorio
 
 class ClienteServicio(private val repositorio: ClienteRepositorio) {
@@ -21,11 +21,11 @@ class ClienteServicio(private val repositorio: ClienteRepositorio) {
         return repositorio.obtenerClientesRepo()
     }
 
-    fun obtenerGastoCliente(cliente: Cliente?, mes: String) : List<GastoCliente> {
+    fun obtenerGastoCliente(cliente: Cliente?, mes: String) : List<DetalleCliente> {
         return repositorio.obtenerGastosClientesRepo(cliente, mes)
     }
 
-    fun obtenerViajesDiariosCliente(cliente: Cliente) : List<ResumenCliente> {
+    fun obtenerViajesDiariosCliente(cliente: Cliente) : List<ViajeCliente> {
         return repositorio.obtenerViajesDiariosPorClienteRepo(cliente)
     }
 }

@@ -19,7 +19,7 @@
         android:layout_height="wrap_content"
         android:layout_marginVertical="20sp"
         android:gravity="center"
-        android:text="Ingreso Diario"
+        android:text="Carga Bencina Diaria"
         android:textColor="@color/texto_principal"
         android:textSize="24sp"
         android:textStyle="bold" />

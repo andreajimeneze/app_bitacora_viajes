@@ -1,7 +1,7 @@
 package com.example.renecarreras.modelos
 
 data class Cliente(
-    val id: Long = 0,
+    var id: Long = 0,
     var nombre: String = "",
     var telefono: String = "",
     var direccion: String = "",

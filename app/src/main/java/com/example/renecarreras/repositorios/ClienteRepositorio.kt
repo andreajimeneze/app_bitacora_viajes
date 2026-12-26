@@ -3,8 +3,9 @@ package com.example.renecarreras.repositorios
 import android.content.ContentValues
 import com.example.renecarreras.database.DbHelper
 import com.example.renecarreras.modelos.Cliente
-import com.example.renecarreras.modelos.GastoCliente
-import com.example.renecarreras.modelos.ResumenCliente
+import com.example.renecarreras.modelos.DetalleCliente
+import com.example.renecarreras.modelos.DetalleCobro
+import com.example.renecarreras.modelos.ViajeCliente
 
 
 class ClienteRepositorio(private val dbHelper: DbHelper) {
@@ -47,9 +48,13 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
         val listaClientes = mutableListOf<Cliente>()
 
         val query = """
-            SELECT id_cliente, nombre, direccion, telefono
-            FROM clientes
+            SELECT cl.id_cliente, cl.nombre, cl.direccion, cl.telefono, COUNT(v.id_viaje) AS cantidad_viajes
+            FROM clientes cl
+            LEFT JOIN viajes v ON v.id_cliente = cl.id_cliente
             WHERE estado = 1
+            GROUP BY cl.nombre
+            ORDER BY cantidad_viajes DESC
+           
         """.trimIndent()
 
         db.rawQuery(query, null).use { cursor ->
@@ -66,9 +71,10 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
             return listaClientes
         }
     }
-    fun obtenerGastosClientesRepo(cliente: Cliente?, mes: String) : List<GastoCliente> {
+    fun obtenerGastosClientesRepo(cliente: Cliente?, mes: String) : List<DetalleCliente> {
+
         if (cliente == null) return emptyList()
-        val listasGastosClientes = mutableListOf<GastoCliente>()
+        val listaDetalle = mutableListOf<DetalleCliente>()
 
         val query = """
             SELECT cl.id_cliente, 
@@ -96,25 +102,27 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
 
         db.rawQuery(query, arrayOf(cliente.id.toString(), mes)).use{ cursor ->
             while (cursor.moveToNext()) {
-                listasGastosClientes.add(
-                    GastoCliente(
-                        idCliente = cursor.getLong(cursor.getColumnIndexOrThrow("id_cliente")),
-                        nombreCliente = cursor.getString(cursor.getColumnIndexOrThrow("nombre_cliente")),
-                        mes = cursor.getString(cursor.getColumnIndexOrThrow("mes")),
-                        facturado = cursor.getInt(cursor.getColumnIndexOrThrow("facturado")),
-                        cobrado = cursor.getInt(cursor.getColumnIndexOrThrow("cobrado")),
-                        efectivo = cursor.getInt(cursor.getColumnIndexOrThrow("efectivo")),
-                        transferencia = cursor.getInt(cursor.getColumnIndexOrThrow("transferencia"))
+                val cobro = DetalleCobro(
+                    fechaCobro = mes,
+                    facturado = cursor.getInt(cursor.getColumnIndexOrThrow("facturado")),
+                    cobrado = cursor.getInt(cursor.getColumnIndexOrThrow("cobrado")),
+                    efectivo = cursor.getInt(cursor.getColumnIndexOrThrow("efectivo")),
+                    transferencia = cursor.getInt(cursor.getColumnIndexOrThrow("transferencia"))
+                )
+                listaDetalle.add(
+                    DetalleCliente(
+                        cliente = cliente,
+                        detalleCobro = cobro
                     )
                 )
             }
-            return listasGastosClientes
+            return listaDetalle
         }
     }
 
-    fun obtenerViajesDiariosPorClienteRepo(cliente: Cliente) : List<ResumenCliente> {
+    fun obtenerViajesDiariosPorClienteRepo(cliente: Cliente) : List<ViajeCliente> {
 
-        val viajesCliente = mutableListOf<ResumenCliente>()
+        val viajesCliente = mutableListOf<ViajeCliente>()
 
         val query = """
             SELECT cl.id_cliente, 
@@ -133,7 +141,7 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
         db.rawQuery(query, arrayOf(cliente.id.toString())).use { cursor ->
             while(cursor.moveToNext()) {
                 viajesCliente.add(
-                    ResumenCliente(
+                    ViajeCliente(
                         idCliente = cursor.getLong(cursor.getColumnIndexOrThrow("id_cliente")),
                         nombreCliente = cursor.getString(cursor.getColumnIndexOrThrow("nombre_cliente")),
                         dia = cursor.getString(cursor.getColumnIndexOrThrow("dia")),

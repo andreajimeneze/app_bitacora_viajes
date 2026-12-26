@@ -38,13 +38,9 @@ class BencinaDiariaActivity : AppCompatActivity(), OnItemInterface<CargaBencina>
 
     override var items: List<CargaBencina> = emptyList()
 
-    override fun onItemClick(item: CargaBencina) {
+    override fun onItemClick(item: CargaBencina) {}
 
-    }
-
-    override fun onActionClick(item: CargaBencina) {
-
-    }
+    override fun onActionClick(item: CargaBencina) {}
 
     private fun cargarCompraBencina() {
         items = servicio.obtenerGastosDia(fecha)

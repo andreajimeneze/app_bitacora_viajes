@@ -148,18 +148,18 @@ class GastoClienteActivity : AppCompatActivity() {
 
         val resultado = servicioCliente.obtenerGastoCliente(cliente, mes)
 
-        if(resultado.sumOf { it.porPagar } == 0) {
+        if(resultado.sumOf { it.detalleCobro.porPagar } == 0) {
             linearPorPagar.visibility = View.GONE
         } else {
             linearPorPagar.visibility = View.VISIBLE
             linearFormaPago.visibility = View.VISIBLE
         }
 
-        tvFacturado.mostrarMonto(resultado.sumOf { it.facturado })
-        tvCobrado.mostrarMonto(resultado.sumOf { it.cobrado })
-        tvEfectivo.mostrarMonto(resultado.sumOf { it.efectivo })
-        tvTransferencia.mostrarMonto(resultado.sumOf { it.transferencia })
-        tvPorPagar.mostrarMonto(resultado.sumOf { it.porPagar })
+        tvFacturado.mostrarMonto(resultado.sumOf { it.detalleCobro.facturado })
+        tvCobrado.mostrarMonto(resultado.sumOf { it.detalleCobro.cobrado })
+        tvEfectivo.mostrarMonto(resultado.sumOf { it.detalleCobro.efectivo })
+        tvTransferencia.mostrarMonto(resultado.sumOf { it.detalleCobro.transferencia })
+        tvPorPagar.mostrarMonto(resultado.sumOf { it.detalleCobro.porPagar })
     }
 
     private fun TextView.mostrarMonto(monto: Int) {
