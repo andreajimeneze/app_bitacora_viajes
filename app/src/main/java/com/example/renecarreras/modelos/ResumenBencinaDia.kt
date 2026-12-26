@@ -1,18 +1,24 @@
 package com.example.renecarreras.modelos
 
 import com.example.renecarreras.ui.Interface.ItemAdapter
+import java.math.RoundingMode
 
 data class ResumenBencinaDia(
     val fechaHora: String,
     val total: Int,
     val cantidad: Int,
     val litros: Double
+
 ) : ItemAdapter {
+    val litrosTruncados = litros
+        .toBigDecimal()
+        .setScale(2, RoundingMode.DOWN)
+        .toDouble()
     override val fecha: String
         get() = fechaHora
     override val monto: Int
         get() = total
     override val detalle: String
-        get() = "Cargas: $cantidad - Litros: $litros"
+        get() = "Cargas: $cantidad - Litros: $litrosTruncados"
 
 }

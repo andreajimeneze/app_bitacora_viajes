@@ -7,9 +7,11 @@ import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.renecarreras.R
+import com.example.renecarreras.ui.Interface.ItemAdapter
+import com.example.renecarreras.ui.Interface.OnItemInterface
 import com.example.renecarreras.utils.formatearFecha
 
-class BencinaAdapter(private val pantalla: HistorialBencinaActivity) :
+class BencinaAdapter<T: ItemAdapter>(private val pantalla: OnItemInterface<T>) :
     RecyclerView.Adapter<BencinaAdapter.BencinaViewHolder>() {
     class BencinaViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
