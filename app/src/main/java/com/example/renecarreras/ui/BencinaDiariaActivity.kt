@@ -44,6 +44,6 @@ class BencinaDiariaActivity : AppCompatActivity(), OnItemInterface<CargaBencina>
 
     private fun cargarCompraBencina() {
         items = servicio.obtenerGastosDia(fecha)
-        cargaBencina.adapter = BencinaAdapter(this)
+        cargaBencina.adapter = Adapter(this)
     }
 }

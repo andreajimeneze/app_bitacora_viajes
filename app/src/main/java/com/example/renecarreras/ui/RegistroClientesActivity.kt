@@ -18,7 +18,6 @@ import com.example.renecarreras.repositorios.ClienteRepositorio
 import com.example.renecarreras.servicios.ClienteServicio
 import com.example.renecarreras.utils.configurarBtnBack
 import com.example.renecarreras.utils.mayusculasIniciales
-import com.google.android.material.textfield.TextInputLayout
 
 class RegistroClientesActivity : AppCompatActivity() {
 

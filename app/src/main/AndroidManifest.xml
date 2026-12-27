@@ -40,11 +40,11 @@
             android:theme="@style/Theme.ReneCarreras"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.ReportesActivity"
+            android:name=".ui.MenuReportesActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.GastoClienteActivity"
+            android:name=".ui.DetalleClienteActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -61,6 +61,10 @@
             android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".ui.RegistroClientesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.IngresoDiarioActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

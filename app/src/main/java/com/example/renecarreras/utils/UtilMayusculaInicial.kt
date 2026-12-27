@@ -1,8 +1,6 @@
 package com.example.renecarreras.utils
 
-import androidx.appcompat.app.AppCompatActivity
-
-fun AppCompatActivity.mayusculasIniciales(input: String) : String {
+fun mayusculasIniciales(input: String) : String {
 
     return input.lowercase()
         .split(" ")

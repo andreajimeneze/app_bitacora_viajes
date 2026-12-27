@@ -8,7 +8,6 @@ import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
-import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
@@ -16,7 +15,6 @@ import com.example.renecarreras.R
 import com.example.renecarreras.database.DbHelperObject
 import com.example.renecarreras.modelos.MetodoPago
 import com.example.renecarreras.modelos.PagoViaje
-import com.example.renecarreras.modelos.Viaje
 import com.example.renecarreras.repositorios.PagoRepositorio
 import com.example.renecarreras.repositorios.ViajeRepositorio
 import com.example.renecarreras.servicios.PagoServicio

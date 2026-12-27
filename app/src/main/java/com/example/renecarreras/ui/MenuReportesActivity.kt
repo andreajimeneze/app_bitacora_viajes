@@ -10,7 +10,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.renecarreras.R
 import com.example.renecarreras.utils.configurarBtnBack
 
-class ReportesActivity : AppCompatActivity() {
+class MenuReportesActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -32,7 +32,7 @@ class ReportesActivity : AppCompatActivity() {
         }
 
         btnClientes.setOnClickListener {
-            val intent = Intent(this, GastoClienteActivity::class.java)
+            val intent = Intent(this, DetalleClienteActivity::class.java)
             startActivity(intent)
         }
 

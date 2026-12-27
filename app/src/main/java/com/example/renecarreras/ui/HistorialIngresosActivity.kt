@@ -1,8 +1,11 @@
 package com.example.renecarreras.ui
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -12,17 +15,15 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.renecarreras.R
 import com.example.renecarreras.database.DbHelperObject
-import com.example.renecarreras.modelos.DetalleCobro
+import com.example.renecarreras.modelos.ResumenDiario
 import com.example.renecarreras.repositorios.IngresoRepositorio
-import com.example.renecarreras.repositorios.ViajeRepositorio
 import com.example.renecarreras.servicios.IngresoServicio
-import com.example.renecarreras.servicios.ViajeServicio
 import com.example.renecarreras.ui.Interface.OnItemInterface
 import com.example.renecarreras.utils.configurarBtnBack
 import java.util.Calendar
 import java.util.Locale
 
-class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<DetalleCobro> {
+class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<ResumenDiario> {
     val dbHelper by lazy { DbHelperObject.get(this) }
     val servicio by lazy { IngresoServicio(IngresoRepositorio(dbHelper)) }
     var mesSeleccionado: Int = 0
@@ -30,8 +31,8 @@ class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<DetalleCo
     private lateinit var tvCobrado: TextView
     private lateinit var tvEfectivo: TextView
     private lateinit var tvTransferencia: TextView
-    private lateinit var tvPorPagar: TextView
-    override var items: List<DetalleCobro> = emptyList()
+    private lateinit var porCobrar: TextView
+    override var items: List<ResumenDiario> = emptyList()
     private lateinit var resumenDiario: RecyclerView
     private lateinit var sinData: TextView
     val anio = Calendar.getInstance().get(Calendar.YEAR)
@@ -52,9 +53,10 @@ class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<DetalleCo
         tvCobrado = findViewById(R.id.tvCobrado)
         tvEfectivo =  findViewById(R.id.tvEfectivo)
         tvTransferencia = findViewById(R.id.tvTransferencia)
-        tvPorPagar = findViewById(R.id.tvPorPagar)
+        porCobrar = findViewById(R.id.tvPorCobrar)
         resumenDiario = findViewById(R.id.rvResumen)
         sinData = findViewById(R.id.tvSinData)
+        val cajaPorCobrar = findViewById<LinearLayout>(R.id.cajaPorCobrar)
         resumenDiario.layoutManager = LinearLayoutManager(this)
 
         val meses = resources.getStringArray(R.array.meses)
@@ -70,50 +72,61 @@ class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<DetalleCo
             tvCobrado.mostrarMonto(resultadoAnual.cobrado)
             tvEfectivo.mostrarMonto(resultadoAnual.efectivo)
             tvTransferencia.mostrarMonto(resultadoAnual.transferencia)
-            tvPorPagar.mostrarMonto(resultadoAnual.porCobrar)
+            porCobrar.mostrarMonto(resultadoAnual.porCobrar)
         }
 
+        if(resultadoAnual?.porCobrar == 0) {
+            cajaPorCobrar.visibility = View.GONE
+        }
 
         dropdownMeses.setOnItemClickListener { _, _, position, _ ->
             mesSeleccionado = position + 1
-            actualizarMensual()
+            val mesNum = mesSeleccionado
+
+            mes = "%d-%02d".format(Locale.US, anio, mesNum)
+
+            val ingresoMensual = servicio.obtenerIngresoMensual(mes)
+
+            if(ingresoMensual != null) {
+                tvFacturado.mostrarMonto(ingresoMensual.facturado)
+                tvCobrado.mostrarMonto(ingresoMensual.cobrado)
+                tvEfectivo.mostrarMonto(ingresoMensual.efectivo )
+                tvTransferencia.mostrarMonto(ingresoMensual.transferencia )
+                porCobrar.mostrarMonto(ingresoMensual.porCobrar )
+            }
+
+            ingresoMensual?.hayFacturacion?.let {
+                if (!it) {
+                    sinData.visibility = View.VISIBLE
+                    resumenDiario.visibility = View.INVISIBLE
+                } else {
+                    sinData.visibility = View.GONE
+                    resumenDiario.visibility = View.VISIBLE
+                    mostrarIngresoDia()
+                }
+            }
 
         }
     }
 
-    private fun actualizarMensual() {
+    private fun mostrarIngresoDia() {
 
-        val mesNum = mesSeleccionado
-
-        mes = "%d-%02d".format(Locale.US, anio, mesNum)
-
-        val ingresoMensual = servicio.obtenerIngresoMensual(mes)
-
-        if(ingresoMensual != null) {
-            tvFacturado.mostrarMonto(ingresoMensual.facturado)
-            tvCobrado.mostrarMonto(ingresoMensual.cobrado)
-            tvEfectivo.mostrarMonto(ingresoMensual.efectivo )
-            tvTransferencia.mostrarMonto(ingresoMensual.transferencia )
-            tvPorPagar.mostrarMonto(ingresoMensual.porCobrar )
-        }
+        items = servicio.obtenerResumenDiario(mes)
+        resumenDiario.adapter = Adapter(this)
     }
-
-//    private fun mostrarIngresoDia() {
-//        val dia = "%d-%02d".format(Locale.US, anio, mes)
-//        items = servicio.obtenerIngresoDiario()
-//        resumenDiario.adapter = BencinaAdapter(this)
-//    }
     private fun TextView.mostrarMonto(monto: Int) {
         text = "$ $monto"
     }
 
+    override fun onItemClick(item: ResumenDiario) {
+        val intent = Intent(this, IngresoDiarioActivity:: class.java)
+        intent.putExtra("dia", item.dia)
+        startActivity(intent)
+    }
 
-    override fun onItemClick(item: DetalleCobro) {
+    override fun onActionClick(item: ResumenDiario) {
         TODO("Not yet implemented")
     }
 
-    override fun onActionClick(item: DetalleCobro) {
-        TODO("Not yet implemented")
-    }
 
 }

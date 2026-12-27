@@ -48,7 +48,7 @@ class MenuActivity : AppCompatActivity() {
         }
 
         btnReportes.setOnClickListener {
-            val intent = Intent(this, ReportesActivity::class.java)
+            val intent = Intent(this, MenuReportesActivity::class.java)
             startActivity(intent)
         }
     }

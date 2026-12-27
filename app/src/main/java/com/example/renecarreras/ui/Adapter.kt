@@ -1,6 +1,5 @@
 package com.example.renecarreras.ui
 
-
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,8 +10,8 @@ import com.example.renecarreras.ui.Interface.ItemAdapter
 import com.example.renecarreras.ui.Interface.OnItemInterface
 import com.example.renecarreras.utils.formatearFecha
 
-class BencinaAdapter<T: ItemAdapter>(private val pantalla: OnItemInterface<T>) :
-    RecyclerView.Adapter<BencinaAdapter.BencinaViewHolder>() {
+class Adapter<T: ItemAdapter>(private val pantalla: OnItemInterface<T>) :
+    RecyclerView.Adapter<Adapter.BencinaViewHolder>() {
     class BencinaViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
         val tvFecha: TextView = itemView.findViewById(R.id.tvFecha)

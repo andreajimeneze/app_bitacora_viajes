@@ -93,7 +93,7 @@ class HistorialBencinaActivity : AppCompatActivity(), OnItemInterface<ResumenBen
     private fun cargarResumenDiario() {
 
         items = servicio.resumenDiario()
-        resumenDiario.adapter = BencinaAdapter(this)
+        resumenDiario.adapter = Adapter(this)
     }
 
     override fun onItemClick(item: ResumenBencinaDia) {

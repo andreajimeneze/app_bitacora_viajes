@@ -31,7 +31,7 @@ import com.google.android.material.textfield.TextInputEditText
 import java.util.Calendar
 import java.util.Locale
 
-class GastoClienteActivity : AppCompatActivity() {
+class DetalleClienteActivity : AppCompatActivity() {
     private val dbHelper by lazy { DbHelperObject.get(this) }
     private val servicioCliente by lazy { ClienteServicio(ClienteRepositorio(dbHelper)) }
     private val servicioPago by lazy { PagoServicio(PagoRepositorio(dbHelper)) }

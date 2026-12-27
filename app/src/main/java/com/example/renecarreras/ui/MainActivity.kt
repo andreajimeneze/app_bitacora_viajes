@@ -12,7 +12,6 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.renecarreras.R
-import com.example.renecarreras.R.id.tvError
 import com.example.renecarreras.database.DbHelperObject
 import com.example.renecarreras.repositorios.LoginRepositorio
 import com.example.renecarreras.servicios.LoginServicio

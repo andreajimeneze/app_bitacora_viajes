@@ -4,13 +4,12 @@ import com.example.renecarreras.ui.Interface.ItemAdapter
 
 data class DetalleCobro(
     val fechaCobro: String,
-    //val numViajes: Int,
-    //val kmRecorridos: Double,
     val facturado: Int,
     val cobrado: Int,
     val efectivo: Int,
     val transferencia: Int
 ) : ItemAdapter  {
+    val hayFacturacion: Boolean get() = facturado > 0
     val porCobrar: Int get() = facturado - cobrado
     override val fecha: String
         get() = fechaCobro

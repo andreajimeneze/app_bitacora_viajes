@@ -3,8 +3,6 @@ package com.example.renecarreras.repositorios
 import android.content.ContentValues
 import com.example.renecarreras.database.DbHelper
 import com.example.renecarreras.modelos.Cliente
-import com.example.renecarreras.modelos.DetalleCobro
-import com.example.renecarreras.modelos.ResumenIngresoDiario
 import com.example.renecarreras.modelos.Viaje
 import com.example.renecarreras.modelos.ViajeCliente
 
