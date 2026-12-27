@@ -16,11 +16,12 @@ import com.example.renecarreras.R
 import com.example.renecarreras.database.DbHelperObject
 import com.example.renecarreras.repositorios.ViajeRepositorio
 import com.example.renecarreras.servicios.ViajeServicio
+import com.example.renecarreras.ui.Interface.OnItemInterface
 import com.example.renecarreras.utils.configurarBtnBack
 import java.util.Calendar
 import java.util.Locale
 
-class HistorialIngresosActivity : AppCompatActivity() {
+class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<> {
     val dbHelper by lazy { DbHelperObject.get(this) }
     val servicio by lazy { ViajeServicio(ViajeRepositorio(dbHelper)) }
     var mesSeleccionado: Int = 0
@@ -68,6 +69,8 @@ class HistorialIngresosActivity : AppCompatActivity() {
         dropdownMeses.setOnItemClickListener { _, _, position, _ ->
             mesSeleccionado = position + 1
             actualizarTotales()
+
+
         }
     }
 

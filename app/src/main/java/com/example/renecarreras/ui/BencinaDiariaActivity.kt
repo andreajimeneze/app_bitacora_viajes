@@ -22,7 +22,7 @@ class BencinaDiariaActivity : AppCompatActivity(), OnItemInterface<CargaBencina>
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_bencina_diaria)
+        setContentView(R.layout.activity_resumen_bencina_dia)
         configurarBtnBack()
 
         fecha = intent.getStringExtra("fecha") ?: ""

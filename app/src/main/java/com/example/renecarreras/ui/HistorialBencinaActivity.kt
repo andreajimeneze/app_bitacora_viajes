@@ -62,13 +62,14 @@ class HistorialBencinaActivity : AppCompatActivity(), OnItemInterface<ResumenBen
         val dropdownMeses = findViewById<AutoCompleteTextView>(R.id.acMes)
         dropdownMeses.setAdapter(arrayAdapterMonth)
 
+        // Muestra gasto anual al abrir pantalla
         val gastoAnual = servicio.resumenAnioActual()
         if (gastoAnual != null) {
             totalGastado.text = "$ ${gastoAnual.total}"
             transacciones.text = gastoAnual.cantidad.toString()
         }
 
-
+        // Muestra gasto en el el mes
         dropdownMeses.setOnItemClickListener { _, _, position, _ ->
             val anio = Calendar.getInstance().get(Calendar.YEAR)
             mesSeleccionado = String.format(Locale.US, "%d-%02d", anio, position + 1)
