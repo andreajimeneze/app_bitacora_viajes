@@ -20,7 +20,6 @@ import com.example.renecarreras.database.DbHelperObject
 import com.example.renecarreras.modelos.ResumenBencinaDia
 import com.example.renecarreras.repositorios.BencinaRepositorio
 import com.example.renecarreras.servicios.BencinaServicio
-import com.example.renecarreras.ui.Interface.ItemAdapter
 import com.example.renecarreras.ui.Interface.OnItemInterface
 import com.example.renecarreras.utils.configurarBtnBack
 import java.util.Calendar
@@ -53,7 +52,7 @@ class HistorialBencinaActivity : AppCompatActivity(), OnItemInterface<ResumenBen
 
         resumenDiario.layoutManager = LinearLayoutManager(this)
 
-        sinCargaMes = findViewById(R.id.txtSinCargas)
+        sinCargaMes = findViewById(R.id.tvSinData)
 
         // Dropdown mes
         val meses = resources.getStringArray(meses)
@@ -75,12 +74,12 @@ class HistorialBencinaActivity : AppCompatActivity(), OnItemInterface<ResumenBen
             mesSeleccionado = String.format(Locale.US, "%d-%02d", anio, position + 1)
 
 
-            val gastosBencina = servicio.calcularGasto(mesSeleccionado)
+            val gastosBencinaMes = servicio.calcularGasto(mesSeleccionado)
 
-            totalGastado.text = "$ ${gastosBencina.total}"
-            transacciones.text = gastosBencina.cantidad.toString()
+            totalGastado.text = "$ ${gastosBencinaMes.total}"
+            transacciones.text = gastosBencinaMes.cantidad.toString()
 
-            if (!gastosBencina.hayCargas) {
+            if (!gastosBencinaMes.hayCargas) {
                 sinCargaMes.visibility = View.VISIBLE
                 resumenDiario.visibility = View.INVISIBLE
             } else {

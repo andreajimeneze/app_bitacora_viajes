@@ -31,10 +31,6 @@ class BencinaServicio(private val repositorio: BencinaRepositorio) {
         )
     }
 
-    fun obtenerGastosMes(mes: String) : List<CargaBencina> {
-        return repositorio.obtenerCargasPorMesRepo().filter { it.fechaHora.startsWith(mes) }
-    }
-
     fun obtenerGastosDia(fecha: String) : List<CargaBencina> {
         return repositorio.obtenerCargasPorMesRepo().filter { it.fechaHora.startsWith(fecha.take(10)) }
     }
@@ -52,7 +48,7 @@ class BencinaServicio(private val repositorio: BencinaRepositorio) {
                 fechaHora = dia,
                 total = cargasDia.sumOf { it.montoCargado },
                 cantidad = cargasDia.size,
-                litros = cargasDia.sumOf { it.litrosCargados }.toDouble()
+                litros = cargasDia.sumOf { it.litrosCargados }
             )
 
             )
@@ -62,7 +58,6 @@ class BencinaServicio(private val repositorio: BencinaRepositorio) {
 
     fun resumenAnioActual() : GastoBencina? {
         val anioActual = Calendar.getInstance().get(Calendar.YEAR).toString()
-        Log.d("BENCINA", "anio=$anioActual resultado=${repositorio.obtenerCargaAnual(anioActual)}")
         return repositorio.obtenerCargaAnual(anioActual)
     }
 }

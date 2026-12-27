@@ -1,36 +1,41 @@
 package com.example.renecarreras.ui
 
-import android.content.res.Resources
 import android.os.Bundle
-import android.view.View
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
-import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
 import com.example.renecarreras.R
 import com.example.renecarreras.database.DbHelperObject
+import com.example.renecarreras.modelos.DetalleCobro
+import com.example.renecarreras.repositorios.IngresoRepositorio
 import com.example.renecarreras.repositorios.ViajeRepositorio
+import com.example.renecarreras.servicios.IngresoServicio
 import com.example.renecarreras.servicios.ViajeServicio
 import com.example.renecarreras.ui.Interface.OnItemInterface
 import com.example.renecarreras.utils.configurarBtnBack
 import java.util.Calendar
 import java.util.Locale
 
-class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<> {
+class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<DetalleCobro> {
     val dbHelper by lazy { DbHelperObject.get(this) }
-    val servicio by lazy { ViajeServicio(ViajeRepositorio(dbHelper)) }
+    val servicio by lazy { IngresoServicio(IngresoRepositorio(dbHelper)) }
     var mesSeleccionado: Int = 0
     private lateinit var tvFacturado: TextView
     private lateinit var tvCobrado: TextView
     private lateinit var tvEfectivo: TextView
     private lateinit var tvTransferencia: TextView
     private lateinit var tvPorPagar: TextView
+    override var items: List<DetalleCobro> = emptyList()
+    private lateinit var resumenDiario: RecyclerView
+    private lateinit var sinData: TextView
     val anio = Calendar.getInstance().get(Calendar.YEAR)
+    var mes: String = ""
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,6 +53,9 @@ class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<> {
         tvEfectivo =  findViewById(R.id.tvEfectivo)
         tvTransferencia = findViewById(R.id.tvTransferencia)
         tvPorPagar = findViewById(R.id.tvPorPagar)
+        resumenDiario = findViewById(R.id.rvResumen)
+        sinData = findViewById(R.id.tvSinData)
+        resumenDiario.layoutManager = LinearLayoutManager(this)
 
         val meses = resources.getStringArray(R.array.meses)
         val arrayAdapterMonth = ArrayAdapter(this, R.layout.item_dropdown, meses)
@@ -62,37 +70,50 @@ class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<> {
             tvCobrado.mostrarMonto(resultadoAnual.cobrado)
             tvEfectivo.mostrarMonto(resultadoAnual.efectivo)
             tvTransferencia.mostrarMonto(resultadoAnual.transferencia)
-            tvPorPagar.mostrarMonto(resultadoAnual.porPagar)
+            tvPorPagar.mostrarMonto(resultadoAnual.porCobrar)
         }
 
 
         dropdownMeses.setOnItemClickListener { _, _, position, _ ->
             mesSeleccionado = position + 1
-            actualizarTotales()
-
+            actualizarMensual()
 
         }
     }
 
-    private fun actualizarTotales() {
+    private fun actualizarMensual() {
 
         val mesNum = mesSeleccionado
 
-        val mes = "%d-%02d".format(Locale.US, anio, mesNum)
+        mes = "%d-%02d".format(Locale.US, anio, mesNum)
 
-        val resultado = servicio.obtenerIngresoMensual(mes)
+        val ingresoMensual = servicio.obtenerIngresoMensual(mes)
 
-        if(resultado != null) {
-            tvFacturado.mostrarMonto(resultado.facturado)
-            tvCobrado.mostrarMonto(resultado.cobrado)
-            tvEfectivo.mostrarMonto(resultado.efectivo )
-            tvTransferencia.mostrarMonto(resultado.transferencia )
-            tvPorPagar.mostrarMonto(resultado.porPagar )
+        if(ingresoMensual != null) {
+            tvFacturado.mostrarMonto(ingresoMensual.facturado)
+            tvCobrado.mostrarMonto(ingresoMensual.cobrado)
+            tvEfectivo.mostrarMonto(ingresoMensual.efectivo )
+            tvTransferencia.mostrarMonto(ingresoMensual.transferencia )
+            tvPorPagar.mostrarMonto(ingresoMensual.porCobrar )
         }
     }
 
+//    private fun mostrarIngresoDia() {
+//        val dia = "%d-%02d".format(Locale.US, anio, mes)
+//        items = servicio.obtenerIngresoDiario()
+//        resumenDiario.adapter = BencinaAdapter(this)
+//    }
     private fun TextView.mostrarMonto(monto: Int) {
         text = "$ $monto"
+    }
+
+
+    override fun onItemClick(item: DetalleCobro) {
+        TODO("Not yet implemented")
+    }
+
+    override fun onActionClick(item: DetalleCobro) {
+        TODO("Not yet implemented")
     }
 
 }

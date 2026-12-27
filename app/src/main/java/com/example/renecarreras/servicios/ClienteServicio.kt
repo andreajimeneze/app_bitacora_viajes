@@ -20,12 +20,4 @@ class ClienteServicio(private val repositorio: ClienteRepositorio) {
     fun obtenerClientes() : List<Cliente> {
         return repositorio.obtenerClientesRepo()
     }
-
-    fun obtenerGastoCliente(cliente: Cliente?, mes: String) : List<DetalleCliente> {
-        return repositorio.obtenerGastosClientesRepo(cliente, mes)
-    }
-
-    fun obtenerViajesDiariosCliente(cliente: Cliente) : List<ViajeCliente> {
-        return repositorio.obtenerViajesDiariosPorClienteRepo(cliente)
-    }
 }

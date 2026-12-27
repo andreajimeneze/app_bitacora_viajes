@@ -1,5 +1,7 @@
 package com.example.renecarreras.modelos
 
+import com.example.renecarreras.ui.Interface.ItemAdapter
+
 data class DetalleCobro(
     val fechaCobro: String,
     //val numViajes: Int,
@@ -8,6 +10,12 @@ data class DetalleCobro(
     val cobrado: Int,
     val efectivo: Int,
     val transferencia: Int
-)  {
-    val porPagar: Int get() = facturado - cobrado
+) : ItemAdapter  {
+    val porCobrar: Int get() = facturado - cobrado
+    override val fecha: String
+        get() = fechaCobro
+    override val monto: Int
+        get() = facturado
+    override val detalle: String
+        get() = "Cobrado: $cobrado - Por cobrar: $porCobrar"
 }

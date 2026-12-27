@@ -20,8 +20,10 @@ import com.example.renecarreras.R.array.meses
 import com.example.renecarreras.database.DbHelperObject
 import com.example.renecarreras.modelos.Cliente
 import com.example.renecarreras.repositorios.ClienteRepositorio
+import com.example.renecarreras.repositorios.IngresoRepositorio
 import com.example.renecarreras.repositorios.PagoRepositorio
 import com.example.renecarreras.servicios.ClienteServicio
+import com.example.renecarreras.servicios.IngresoServicio
 import com.example.renecarreras.servicios.PagoServicio
 import com.example.renecarreras.utils.configurarBtnBack
 import com.example.renecarreras.utils.formatearFechaHora
@@ -33,6 +35,7 @@ class GastoClienteActivity : AppCompatActivity() {
     private val dbHelper by lazy { DbHelperObject.get(this) }
     private val servicioCliente by lazy { ClienteServicio(ClienteRepositorio(dbHelper)) }
     private val servicioPago by lazy { PagoServicio(PagoRepositorio(dbHelper)) }
+    private val servicioIngreso = IngresoServicio(IngresoRepositorio(dbHelper))
     var clienteSeleccionado: Cliente? = null
     var mesSeleccionado: Int? = null
 
@@ -142,9 +145,9 @@ class GastoClienteActivity : AppCompatActivity() {
         val anio = Calendar.getInstance().get(Calendar.YEAR)
         val mes = "%d-%02d".format(Locale.US, anio, mesNum)
 
-        val resultado = servicioCliente.obtenerGastoCliente(cliente, mes)
+        val resultado = servicioIngreso.obtenerIngresosMesPorCliente(cliente, mes)
 
-        if(resultado.sumOf { it.detalleCobro.porPagar } == 0) {
+        if(resultado.sumOf { it.detalleCobro.porCobrar } == 0) {
             linearPorPagar.visibility = View.GONE
         } else {
             linearPorPagar.visibility = View.VISIBLE
@@ -155,7 +158,7 @@ class GastoClienteActivity : AppCompatActivity() {
         tvCobrado.mostrarMonto(resultado.sumOf { it.detalleCobro.cobrado })
         tvEfectivo.mostrarMonto(resultado.sumOf { it.detalleCobro.efectivo })
         tvTransferencia.mostrarMonto(resultado.sumOf { it.detalleCobro.transferencia })
-        tvPorPagar.mostrarMonto(resultado.sumOf { it.detalleCobro.porPagar })
+        tvPorPagar.mostrarMonto(resultado.sumOf { it.detalleCobro.porCobrar })
     }
 
     private fun TextView.mostrarMonto(monto: Int) {

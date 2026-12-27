@@ -53,10 +53,6 @@ class BencinaRepositorio(private val dbHelper: DbHelper) {
         """.trimIndent()
 
         val db = dbHelper.readableDatabase
-        db.rawQuery("SELECT fecha_hora FROM cargas_bencina LIMIT 1", null).use { c ->
-            if (c.moveToFirst()) Log.d("BENCINA", "fecha=${c.getString(0)}")
-            else Log.d("BENCINA", "la tabla está vacía")
-        }
 
         db.rawQuery(query, arrayOf(anio)).use { cursor ->
 
