@@ -74,7 +74,7 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
         }
     }
 
-    fun obtenerViajesDiariosPorClienteRepo(cliente: Cliente) : List<ViajeCliente> {
+    fun obtenerViajesDiariosPorClienteRepo(cliente: Cliente): List<ViajeCliente> {
 
         val viajesCliente = mutableListOf<ViajeCliente>()
 
@@ -93,7 +93,7 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
         """.trimIndent()
 
         db.rawQuery(query, arrayOf(cliente.id.toString())).use { cursor ->
-            while(cursor.moveToNext()) {
+            while (cursor.moveToNext()) {
                 viajesCliente.add(
                     ViajeCliente(
                         idCliente = cursor.getLong(cursor.getColumnIndexOrThrow("id_cliente")),
@@ -109,7 +109,7 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
         }
     }
 
-    fun obtenerUltimoKm() : Double {
+    fun obtenerUltimoKmRepo(): Double {
         val query = """
             SELECT km_llegada
             FROM viajes
@@ -122,4 +122,32 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
             cursor.getDouble(0)
         }
     }
+
+    fun obtenerViajeEnCursoRepo(): Viaje? {
+        val query = """
+                SELECT v.id_viaje, v.km_inicio, v.hora_salida, cl.nombre
+                FROM viajes v
+                JOIN clientes cl ON cl.id_cliente = v.id_cliente
+                WHERE km_llegada ISNULL
+                ORDER BY v.id_viaje DESC
+                LIMIT 1
+            """.trimIndent()
+
+        return db.rawQuery(query, null).use { cursor ->
+            if(cursor.moveToFirst()) {
+                val cliente = Cliente(
+                    nombre = cursor.getString(cursor.getColumnIndexOrThrow("nombre"))
+                )
+
+                Viaje(
+                    idViaje = cursor.getLong(cursor.getColumnIndexOrThrow("id_viaje")),
+                    cliente = cliente,
+                    kmInicio = cursor.getDouble(cursor.getColumnIndexOrThrow("km_inicio")),
+                    horarioSalida = cursor.getString(cursor.getColumnIndexOrThrow("horario_salida"))
+                )
+            } else { null }
+        }
+    }
 }
+
+

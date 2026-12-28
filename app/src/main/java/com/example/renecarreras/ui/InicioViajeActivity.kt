@@ -2,8 +2,10 @@ package com.example.renecarreras.ui
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.graphics.Rect
 import android.os.Bundle
 import android.view.View
+import android.view.inputmethod.EditorInfo
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Button
@@ -13,6 +15,7 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.renecarreras.R
 import com.example.renecarreras.database.DbHelperObject
@@ -40,8 +43,15 @@ class InicioViajeActivity : AppCompatActivity() {
         configurarBtnBack()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
+            val espacio = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.ime()
+            )
+            v.setPadding(espacio.left, espacio.top, espacio.right, espacio.bottom)
+            v.post {
+                currentFocus?.let {
+                    it.requestRectangleOnScreen(Rect(0, 0, it.width, it.height))
+                }
+            }
             insets
         }
 
@@ -57,9 +67,19 @@ class InicioViajeActivity : AppCompatActivity() {
 
         val kmInicio = findViewById<AutoCompleteTextView>(R.id.autoKmInicio)
         val cajaMensaje = findViewById<LinearLayout>(R.id.cajaMensaje)
+        val mensaje = findViewById<TextView>(R.id.tvMensaje)
         val btnGuardar = findViewById<Button>(R.id.btnIniciarViaje)
         val fechaHora = formatearFechaHora()
+        cajaMensaje.visibility = View.GONE
 
+        kmInicio.setOnEditorActionListener { v, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_DONE) {
+                WindowCompat.getInsetsController(window, v)
+                    .hide(WindowInsetsCompat.Type.ime())
+                v.clearFocus()
+                true
+            } else false
+        }
         servicioViaje.obtenerKmOdometro().let { kmInicio.setText(it.toString()) }
 
         btnGuardar.setOnClickListener {
@@ -85,14 +105,15 @@ class InicioViajeActivity : AppCompatActivity() {
 
             val idViaje = servicioViaje.crearNuevoViaje(viaje)
 
+            if(idViaje == null) {
+                mensaje.text = getString(R.string.error_inicio_viaje)
+                cajaMensaje.visibility = View.VISIBLE
+                return@setOnClickListener
+            }
+
             Toast.makeText(this, getString(R.string.exito_inicio_viaje), Toast.LENGTH_SHORT).show()
 
-            val intent = Intent(this, CierreViajeActivity::class.java).apply {
-                putExtra("cliente", clienteSeleccionado.nombre)
-                putExtra("fechaHora", fechaHora)
-                putExtra("kmInicio", datoKmInicio)
-                putExtra("idViaje", idViaje)
-            }
+            val intent = Intent(this, CierreViajeActivity::class.java)
             startActivity(intent)
         }
     }

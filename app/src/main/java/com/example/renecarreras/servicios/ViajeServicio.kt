@@ -7,8 +7,11 @@ import com.example.renecarreras.repositorios.ViajeRepositorio
 
 class ViajeServicio(private val repositorio: ViajeRepositorio) {
 
-    fun crearNuevoViaje(viaje: Viaje) : Long {
-        return repositorio.crearNuevoViajeRepositorio(viaje)
+    fun crearNuevoViaje(viaje: Viaje) : Long? {
+        val idViaje = repositorio.crearNuevoViajeRepositorio(viaje)
+
+        if(idViaje < 0) return null
+        return idViaje
     }
 
     fun finalizarViaje(idViaje: Long, kmLlegada: Double, horarioLlegada: String, precio: Int) {
@@ -25,6 +28,6 @@ class ViajeServicio(private val repositorio: ViajeRepositorio) {
     }
 
     fun obtenerKmOdometro() : Double {
-        return repositorio.obtenerUltimoKm()
+        return repositorio.obtenerUltimoKmRepo()
     }
 }

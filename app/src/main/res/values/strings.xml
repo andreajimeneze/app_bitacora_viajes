@@ -18,6 +18,7 @@
 
     <string name="error_cliente">Seleccione un cliente</string>
     <string name="error_km_inicio">Ingrese el km de inicio</string>
+    <string name="error_inicio_viaje">Error al iniciar el viaje</string>
     <string name="error_km_llegada">Ingrese el km de llegada</string>
     <string name="error_km_menor">El km de llegada no puede ser menor que el de inicio</string>
     <string name="error_precio">Ingrese el precio del viaje</string>
