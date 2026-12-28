@@ -42,12 +42,13 @@ class CargaBencinaActivity : AppCompatActivity() {
         val datoPrecioLitro = findViewById<AutoCompleteTextView>(R.id.datoPrecioLitro)
         val datoMontoCarga = findViewById<AutoCompleteTextView>(R.id.datoMontoCarga)
         val datoKmProximaCarga = findViewById<AutoCompleteTextView>(R.id.datoProximaCarga)
-        val cajaMensaje = findViewById<LinearLayout>(R.id.llCajaMensaje)
+        val cajaMensaje = findViewById<LinearLayout>(R.id.cajaMensaje)
         val mensaje = findViewById<TextView>(R.id.tvMensaje)
         val mensajeKmLt = findViewById<TextView>(R.id.tvMensajeKmLt)
         val btnCarga = findViewById<Button>(R.id.btnCarga)
 
         val calcular: () -> Unit = {
+
             val precio = datoPrecioLitro.text.toString().trim().toIntOrNull()
             val montoCarga = datoMontoCarga.text.toString().trim().toIntOrNull()
             var proximaCarga = datoKmProximaCarga.text.toString().trim().toIntOrNull()
@@ -84,7 +85,7 @@ class CargaBencinaActivity : AppCompatActivity() {
             val proximaCarga = datoKmProximaCarga.text.toString().trim().toIntOrNull()
 
             if (precio == null && montoCarga == null) {
-                mostrarMensaje(mensaje, "Debe ingresar datos")
+                mostrarMensaje(mensaje, "Debe ingresar precio y monto de carga")
                 configurarContenedorMensaje(cajaMensaje, R.drawable.card_message_alert)
 
                 return@setOnClickListener
@@ -92,7 +93,7 @@ class CargaBencinaActivity : AppCompatActivity() {
                 val ok = servicio.cargarBencina(precio, montoCarga)
 
                 if (ok) {
-                    Toast.makeText(this, "Carga registrada exitosamente", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, "Carga registrada OK", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this, MenuActivity::class.java)
                     intent.putExtra("proxima_carga", proximaCarga)
                     intent.putExtra("litros",litros)
@@ -101,5 +102,4 @@ class CargaBencinaActivity : AppCompatActivity() {
             }
         }
     }
-
 }

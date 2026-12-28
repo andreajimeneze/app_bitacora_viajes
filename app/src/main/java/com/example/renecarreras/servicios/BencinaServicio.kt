@@ -13,7 +13,6 @@ class BencinaServicio(private val repositorio: BencinaRepositorio) {
 
     fun cargarBencina(precioLitro: Int?, montoCargado: Int?) : Boolean {
 
-        // Validar que los valores no sean nulos y sean mayores a cero
         if (precioLitro == null || montoCargado == null || precioLitro <= 0 || montoCargado <= 0) return false
 
         val ahora = SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.US).format(Date())

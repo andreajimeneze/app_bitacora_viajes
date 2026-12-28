@@ -108,4 +108,18 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
             return viajesCliente
         }
     }
+
+    fun obtenerUltimoKm() : Double {
+        val query = """
+            SELECT km_llegada
+            FROM viajes
+            ORDER BY id_viaje DESC
+            LIMIT 1
+        """.trimIndent()
+
+        return db.rawQuery(query, null).use { cursor ->
+            cursor.moveToFirst()
+            cursor.getDouble(0)
+        }
+    }
 }

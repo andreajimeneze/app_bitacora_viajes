@@ -15,4 +15,18 @@
         <item>Noviembre</item>
         <item>Diciembre</item>
     </array>
+
+    <string name="error_cliente">Seleccione un cliente</string>
+    <string name="error_km_inicio">Ingrese el km de inicio</string>
+    <string name="error_km_llegada">Ingrese el km de llegada</string>
+    <string name="error_km_menor">El km de llegada no puede ser menor que el de inicio</string>
+    <string name="error_precio">Ingrese el precio del viaje</string>
+    <string name="error_metodo_pago">Seleccione una forma de pago</string>
+    <string name="error_monto_metodo">Ingrese el monto de cada método marcado</string>
+    <string name="error_suma_pagos">La suma de los pagos no coincide con el precio</string>
+    <string name="error_carga">Ingrese el valor cargado y el precio por litro</string>
+    <string name="error_login">Email o contraseña incorrectos</string>
+
+    <string name="exito_inicio_viaje">Viaje iniciado OK</string>
+
 </resources>

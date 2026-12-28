@@ -39,7 +39,7 @@ class RegistroClientesActivity : AppCompatActivity() {
         val nombre = findViewById<AutoCompleteTextView>(R.id.datoNombreCliente)
         val direccion = findViewById<AutoCompleteTextView>(R.id.datoDireccion)
         val telefono = findViewById<AutoCompleteTextView>(R.id.datoTelefono)
-        val cajaMensaje = findViewById<LinearLayout>(R.id.llCajaMensaje)
+        val cajaMensaje = findViewById<LinearLayout>(R.id.cajaMensaje)
         val mensaje = findViewById<TextView>(R.id.tvMensaje)
         val btnRegistrar = findViewById<Button>(R.id.btnCarga)
 

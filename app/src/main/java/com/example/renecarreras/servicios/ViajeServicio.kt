@@ -23,4 +23,8 @@ class ViajeServicio(private val repositorio: ViajeRepositorio) {
     fun obtenerViajesDiariosCliente(cliente: Cliente) : List<ViajeCliente> {
         return repositorio.obtenerViajesDiariosPorClienteRepo(cliente)
     }
+
+    fun obtenerKmOdometro() : Double {
+        return repositorio.obtenerUltimoKm()
+    }
 }

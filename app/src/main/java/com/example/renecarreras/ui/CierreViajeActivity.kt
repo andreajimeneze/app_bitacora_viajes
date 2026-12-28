@@ -49,7 +49,7 @@ class CierreViajeActivity : AppCompatActivity() {
         val kmLlegada = findViewById<TextInputEditText>(R.id.etKmLlegada)
         val precio = findViewById<TextInputEditText>(R.id.etPrecio)
         val formaPago = findViewById<LinearLayout>(R.id.formaPago)
-        val cajaMensaje = findViewById<LinearLayout>(R.id.llCajaMensaje)
+        val cajaMensaje = findViewById<LinearLayout>(R.id.cajaMensaje)
         val btnFinalizar = findViewById<Button>(R.id.btnFinalizar)
 
 
