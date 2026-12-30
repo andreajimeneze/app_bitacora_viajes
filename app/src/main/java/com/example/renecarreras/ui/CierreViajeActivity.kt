@@ -2,6 +2,7 @@ package com.example.renecarreras.ui
 
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.Button
 import android.widget.CheckBox
@@ -30,6 +31,11 @@ class CierreViajeActivity : AppCompatActivity() {
     private val dbHelper by lazy { DbHelperObject.get(this) }
     private val servicio by lazy { ViajeServicio(ViajeRepositorio(dbHelper)) }
     private val servicioPago by lazy { PagoServicio(PagoRepositorio(dbHelper)) }
+    private  var idViaje: Long = 0L
+    private var datoPrecio: Int? = 0
+    private var kmInicio: Double = 0.0
+    private  var horaSalida : String =""
+    private var esPersonal: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -37,41 +43,57 @@ class CierreViajeActivity : AppCompatActivity() {
         configurarBtnBack()
 
         val datosViaje = findViewById<TextView>(R.id.tvDatosViaje)
-        val cliente = intent.getStringExtra("cliente") ?: ""
-        val fechaHora = intent.getStringExtra("fechaHora") ?: ""
-        val horaFormateada = formatearHora(parsearFecha(fechaHora))
-        val kmInicio = intent.getDoubleExtra("kmInicio", 0.0)
-        val idViaje = intent.getLongExtra("idViaje", 0)
-
-
-        datosViaje.text = "${cliente} - Salida: ${horaFormateada} \n Km Inicio: ${kmInicio}"
-
         val kmLlegada = findViewById<TextInputEditText>(R.id.etKmLlegada)
         val precio = findViewById<TextInputEditText>(R.id.etPrecio)
         val formaPago = findViewById<LinearLayout>(R.id.formaPago)
         val cajaMensaje = findViewById<LinearLayout>(R.id.cajaMensaje)
         val btnFinalizar = findViewById<Button>(R.id.btnFinalizar)
 
+        val nuevoViaje = servicio.obtenerViajeEnCurso()
+        esPersonal = nuevoViaje?.cliente == null
+
+        if(nuevoViaje != null) {
+            idViaje = nuevoViaje.idViaje
+            kmInicio = nuevoViaje.kmInicio
+            horaSalida = formatearHora(parsearFecha(nuevoViaje.horarioSalida))
+
+            datosViaje.text =
+                "${nuevoViaje.cliente?.nombre ?: "Viaje Personal"}  - Salida: ${horaSalida} \n Km Inicio: ${kmInicio}"
+
+            if(esPersonal) {
+                precio.setText("0")
+                precio.isEnabled = false
+            }
+        }
 
         val cambiar: () -> Unit = {
 
             val hayDatos =
                 kmLlegada.text.toString().isNotBlank() || precio.text.toString().isNotBlank()
 
-            if (hayDatos) {
-                formaPago.visibility = View.VISIBLE
-            } else {
-                cajaMensaje.visibility = View.VISIBLE
+            when {
+                esPersonal -> {
+                    formaPago.visibility = View.GONE
+                    cajaMensaje.visibility = View.GONE
+                }
+                hayDatos -> {
+                    formaPago.visibility = View.VISIBLE
+                    cajaMensaje.visibility = View.GONE
+                }
+                else -> {
+                    formaPago.visibility = View.GONE
+                    cajaMensaje.visibility = View.VISIBLE
+                }
             }
         }
 
+        kmLlegada.doAfterTextChanged { cambiar() }
+        precio.doAfterTextChanged { cambiar() }
 
         btnFinalizar.setOnClickListener {
-            kmLlegada.doAfterTextChanged { cambiar() }
-            precio.doAfterTextChanged { cambiar() }
 
             val datoKmLlegada = kmLlegada.text.toString().trim().toDoubleOrNull()
-            val datoPrecio = precio.text.toString().trim().toIntOrNull()
+            datoPrecio = if(esPersonal) 0 else precio.text.toString().trim().toIntOrNull()
             val horarioLLegada = formatearFechaHora()
 
             if (datoKmLlegada == null || datoPrecio == null) {
@@ -86,16 +108,24 @@ class CierreViajeActivity : AppCompatActivity() {
 
             cajaMensaje.visibility = View.GONE
 
-            servicio.finalizarViaje(
+           servicio.finalizarViaje(
                 idViaje = idViaje,
                 kmLlegada = datoKmLlegada,
                 horarioLlegada = horarioLLegada,
                 precio = datoPrecio
             )
 
-            kmLlegada.isEnabled = false
-            precio.isEnabled = false
-            formaPago.visibility = View.VISIBLE
+            if(esPersonal) {
+                formaPago.visibility = View.GONE
+
+                Toast.makeText(this, "Viaje personal registrado,  precio $0", Toast.LENGTH_LONG).show()
+
+                val intent = Intent(this, MenuActivity::class.java)
+                startActivity(intent)
+                finish()
+                return@setOnClickListener
+            }
+
             btnFinalizar.text = "Pagar Viaje"
 
             val checkEfectivo = findViewById<CheckBox>(R.id.cbEfectivo)

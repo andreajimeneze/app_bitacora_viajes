@@ -14,7 +14,7 @@ class ViajeServicio(private val repositorio: ViajeRepositorio) {
         return idViaje
     }
 
-    fun finalizarViaje(idViaje: Long, kmLlegada: Double, horarioLlegada: String, precio: Int) {
+    fun finalizarViaje(idViaje: Long, kmLlegada: Double, horarioLlegada: String, precio: Int?) {
         return repositorio.cerrarViajeRepositorio(idViaje, kmLlegada, horarioLlegada, precio)
     }
 
@@ -27,7 +27,11 @@ class ViajeServicio(private val repositorio: ViajeRepositorio) {
         return repositorio.obtenerViajesDiariosPorClienteRepo(cliente)
     }
 
-    fun obtenerKmOdometro() : Double {
+    fun obtenerKmOdometro() : Double? {
         return repositorio.obtenerUltimoKmRepo()
+    }
+
+    fun obtenerViajeEnCurso() : Viaje? {
+        return repositorio.obtenerViajeEnCursoRepo()
     }
 }

@@ -2,7 +2,7 @@ package com.example.renecarreras.modelos
 
 data class Viaje(
     var idViaje: Long = 0,
-    var cliente: Cliente,
+    var cliente: Cliente? = null,
     var kmInicio: Double,
     var kmLlegada: Double? = null,
     var horarioSalida: String,

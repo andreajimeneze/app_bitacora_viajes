@@ -4,11 +4,13 @@ import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Rect
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.view.inputmethod.EditorInfo
 import android.widget.ArrayAdapter
 import android.widget.AutoCompleteTextView
 import android.widget.Button
+import android.widget.CheckBox
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
@@ -17,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.widget.doAfterTextChanged
 import com.example.renecarreras.R
 import com.example.renecarreras.database.DbHelperObject
 import com.example.renecarreras.modelos.Cliente
@@ -34,7 +37,7 @@ class InicioViajeActivity : AppCompatActivity() {
     private val dbHelper by lazy { DbHelperObject.get(this) }
     private val servicioCliente by lazy { ClienteServicio(ClienteRepositorio(dbHelper)) }
     private val servicioViaje by lazy { ViajeServicio(ViajeRepositorio(dbHelper)) }
-    var clienteSeleccionado = Cliente()
+    var clienteSeleccionado: Cliente? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -55,22 +58,33 @@ class InicioViajeActivity : AppCompatActivity() {
             insets
         }
 
+        val kmInicio = findViewById<AutoCompleteTextView>(R.id.autoKmInicio)
+        val checkPersonal = findViewById<CheckBox>(R.id.cbViajePersonal)
+        val cajaMensaje = findViewById<LinearLayout>(R.id.cajaMensaje)
+        val mensaje = findViewById<TextView>(R.id.tvMensaje)
+        val btnGuardar = findViewById<Button>(R.id.btnIniciarViaje)
+        val fechaHora = formatearFechaHora()
+
         val clientes = servicioCliente.obtenerClientes()
 
         val arrayAdapter = ArrayAdapter(this, R.layout.item_dropdown, clientes )
         val dropdownClientes = findViewById<AutoCompleteTextView>(R.id.autoClientes)
         dropdownClientes.setAdapter(arrayAdapter)
 
+
         dropdownClientes.setOnItemClickListener { parent, _, position, _ ->
             clienteSeleccionado = parent.getItemAtPosition(position) as Cliente
+            cajaMensaje.visibility = View.GONE
         }
 
-        val kmInicio = findViewById<AutoCompleteTextView>(R.id.autoKmInicio)
-        val cajaMensaje = findViewById<LinearLayout>(R.id.cajaMensaje)
-        val mensaje = findViewById<TextView>(R.id.tvMensaje)
-        val btnGuardar = findViewById<Button>(R.id.btnIniciarViaje)
-        val fechaHora = formatearFechaHora()
-        cajaMensaje.visibility = View.GONE
+        dropdownClientes.doAfterTextChanged {
+            clienteSeleccionado = null
+        }
+
+        checkPersonal.setOnCheckedChangeListener { _, marcado ->
+            dropdownClientes.isEnabled = !marcado
+            if (marcado) dropdownClientes.setText("", false)
+        }
 
         kmInicio.setOnEditorActionListener { v, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_DONE) {
@@ -80,13 +94,15 @@ class InicioViajeActivity : AppCompatActivity() {
                 true
             } else false
         }
-        servicioViaje.obtenerKmOdometro().let { kmInicio.setText(it.toString()) }
+
+        servicioViaje.obtenerKmOdometro()?.let { kmInicio.setText(it.toString()) }
 
         btnGuardar.setOnClickListener {
             val datoKmInicio = kmInicio.text.toString().trim().replace(',', '.').toDoubleOrNull()
+            val esPersonal = checkPersonal.isChecked
             cajaMensaje.visibility = View.GONE
 
-            if(clienteSeleccionado.id == 0L ) {
+            if(clienteSeleccionado == null && !esPersonal ) {
                 cajaMensaje.visibility = View.VISIBLE
                 return@setOnClickListener
             }
@@ -98,12 +114,15 @@ class InicioViajeActivity : AppCompatActivity() {
             }
 
             val viaje = Viaje(
-                cliente = clienteSeleccionado,
+                cliente = if(esPersonal) null else clienteSeleccionado,
                 kmInicio = datoKmInicio,
                 horarioSalida = fechaHora
             )
 
+            Log.d("VIAJE", "Antes de insertar: $viaje")
             val idViaje = servicioViaje.crearNuevoViaje(viaje)
+            Log.d("VIAJE", "idViaje = $idViaje")
+            Log.d("VIAJE", "En curso = ${servicioViaje.obtenerViajeEnCurso()}")
 
             if(idViaje == null) {
                 mensaje.text = getString(R.string.error_inicio_viaje)

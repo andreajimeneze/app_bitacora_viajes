@@ -18,8 +18,8 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
 
     fun crearNuevoViajeRepositorio(viaje: Viaje): Long {
         val values = ContentValues().apply {
-            put("id_cliente", viaje.cliente.id.toString())
-            put("km_inicio", viaje.kmInicio.toString())
+            put("id_cliente", viaje.cliente?.id)
+            put("km_inicio", viaje.kmInicio)
             put("horario_salida", viaje.horarioSalida)
         }
 
@@ -109,25 +109,25 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
         }
     }
 
-    fun obtenerUltimoKmRepo(): Double {
+    fun obtenerUltimoKmRepo(): Double? {
         val query = """
             SELECT km_llegada
             FROM viajes
+            WHERE km_llegada IS NOT NULL
             ORDER BY id_viaje DESC
             LIMIT 1
         """.trimIndent()
 
         return db.rawQuery(query, null).use { cursor ->
-            cursor.moveToFirst()
-            cursor.getDouble(0)
+            if(cursor.moveToFirst()) cursor.getDouble(0) else null
         }
     }
 
     fun obtenerViajeEnCursoRepo(): Viaje? {
         val query = """
-                SELECT v.id_viaje, v.km_inicio, v.hora_salida, cl.nombre
+                SELECT v.id_viaje, v.km_inicio, v.horario_salida, cl.id_cliente, cl.nombre
                 FROM viajes v
-                JOIN clientes cl ON cl.id_cliente = v.id_cliente
+                LEFT JOIN clientes cl ON cl.id_cliente = v.id_cliente
                 WHERE km_llegada ISNULL
                 ORDER BY v.id_viaje DESC
                 LIMIT 1
@@ -135,7 +135,7 @@ class ViajeRepositorio(private val dbHelper: DbHelper) {
 
         return db.rawQuery(query, null).use { cursor ->
             if(cursor.moveToFirst()) {
-                val cliente = Cliente(
+                val cliente = if(cursor.isNull(cursor.getColumnIndexOrThrow("id_cliente"))) null else Cliente(
                     nombre = cursor.getString(cursor.getColumnIndexOrThrow("nombre"))
                 )
 
