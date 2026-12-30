@@ -4,7 +4,7 @@ import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 
-class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", null, 10){
+class DbHelper(context: Context) : SQLiteOpenHelper(context, "gestion_viajes", null, 11){
 
     override fun onCreate(db: SQLiteDatabase) {
         createTable(db)

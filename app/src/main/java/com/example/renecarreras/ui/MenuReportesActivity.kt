@@ -22,7 +22,7 @@ class MenuReportesActivity : AppCompatActivity() {
             insets
         }
 
-        val btnViajes = findViewById<Button>(R.id.btnViajes)
+        val btnViajes = findViewById<Button>(R.id.btnInicioViajes)
         val btnClientes = findViewById<Button>(R.id.btnClientes)
         val btnBencina = findViewById<Button>(R.id.btnBencina)
 

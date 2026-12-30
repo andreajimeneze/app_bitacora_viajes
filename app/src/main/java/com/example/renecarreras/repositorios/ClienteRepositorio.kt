@@ -51,9 +51,9 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
             SELECT cl.id_cliente, cl.nombre, cl.direccion, cl.telefono, COUNT(v.id_viaje) AS cantidad_viajes
             FROM clientes cl
             LEFT JOIN viajes v ON v.id_cliente = cl.id_cliente
-            WHERE estado = 1
-            GROUP BY cl.nombre
-            ORDER BY cantidad_viajes DESC
+            WHERE cl.estado = 1
+            GROUP BY cl.id_cliente
+            ORDER BY cantidad_viajes , cl.nombre
            
         """.trimIndent()
 
@@ -63,7 +63,7 @@ class ClienteRepositorio(private val dbHelper: DbHelper) {
                     Cliente(
                         id = cursor.getLong(cursor.getColumnIndexOrThrow("id_cliente")),
                         nombre = cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
-                        direccion = cursor.getString(cursor.getColumnIndexOrThrow("nombre")),
+                        direccion = cursor.getString(cursor.getColumnIndexOrThrow("direccion")),
                         telefono = cursor.getString(cursor.getColumnIndexOrThrow("telefono"))
                     )
                 )

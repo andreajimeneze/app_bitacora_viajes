@@ -67,10 +67,11 @@ class InicioViajeActivity : AppCompatActivity() {
 
         val clientes = servicioCliente.obtenerClientes()
 
+        Log.d("CLIENTES", "Cantidad: ${clientes.size}")
+
         val arrayAdapter = ArrayAdapter(this, R.layout.item_dropdown, clientes )
         val dropdownClientes = findViewById<AutoCompleteTextView>(R.id.autoClientes)
         dropdownClientes.setAdapter(arrayAdapter)
-
 
         dropdownClientes.setOnItemClickListener { parent, _, position, _ ->
             clienteSeleccionado = parent.getItemAtPosition(position) as Cliente

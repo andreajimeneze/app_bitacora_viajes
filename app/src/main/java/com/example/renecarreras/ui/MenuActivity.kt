@@ -24,7 +24,8 @@ class MenuActivity : AppCompatActivity() {
         val proximaCarga = intent.getIntExtra("proxima_carga", 0)
         val litros = intent.getDoubleExtra("litros", 0.0)
 
-        val btnViajes = findViewById<Button>(R.id.btnViajes)
+        val btnIniciarViaje = findViewById<Button>(R.id.btnInicioViajes)
+        val btnCerrarViaje = findViewById<Button>(R.id.btnCierreViaje)
         val btnClientes = findViewById<Button>(R.id.btnClientes)
         val btnBencina = findViewById<Button>(R.id.btnBencina)
         val btnReportes = findViewById<Button>(R.id.btnReportes)
@@ -32,8 +33,13 @@ class MenuActivity : AppCompatActivity() {
 
 
 
-        btnViajes.setOnClickListener {
+        btnIniciarViaje.setOnClickListener {
             val intent = Intent(this, InicioViajeActivity::class.java)
+            startActivity(intent)
+        }
+
+        btnCerrarViaje.setOnClickListener {
+            val intent = Intent(this, CierreViajeActivity::class.java)
             startActivity(intent)
         }
 

@@ -34,7 +34,7 @@
         android:layout_marginTop="100dp">
 
         <Button
-            android:id="@+id/btnViajes"
+            android:id="@+id/btnInicioViajes"
             android:layout_width="250sp"
             android:layout_height="45sp"
             android:layout_marginBottom="15sp"
