@@ -4,15 +4,14 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
     android:layout_margin="20dp"
+    android:orientation="vertical"
     tools:context=".ui.CierreViajeActivity">
 
     <include
         layout="@layout/view_btn_back"
         android:layout_width="40dp"
-        android:layout_height="40dp"
-        />
+        android:layout_height="40dp" />
 
     <TextView
         android:layout_width="match_parent"
@@ -152,8 +151,7 @@
                     android:text="Km llegada y precio cobrado son obligatorios"
                     android:textColor="@color/pendiente_texto"
                     android:textSize="16sp"
-                    android:textStyle="bold"
-                    />
+                    android:textStyle="bold" />
 
             </LinearLayout>
             <!-- Forma de pago -->
@@ -179,18 +177,11 @@
                     android:layout_height="wrap_content"
                     android:text="Efectivo" />
 
-                <CheckBox
-                    android:id="@+id/cbTransferencia"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Transferencia" />
-
-                <!-- Un bloque (título + campo) por méthodo marcado.
-                 gone = oculto al ejecutar; tools:visibility = visible solo en el diseñador -->
                 <LinearLayout
                     android:id="@+id/llMontoEfectivo"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_margin="20dp"
                     android:layout_marginTop="12dp"
                     android:orientation="vertical"
                     android:visibility="gone"
@@ -201,7 +192,7 @@
                         android:layout_height="wrap_content"
                         android:text="Monto en efectivo ($)"
                         android:textColor="@color/texto_principal"
-                        android:textSize="18sp" />
+                        android:textSize="15sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilMontoEfectivo"
@@ -219,10 +210,17 @@
                     </com.google.android.material.textfield.TextInputLayout>
                 </LinearLayout>
 
+                <CheckBox
+                    android:id="@+id/cbTransferencia"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Transferencia" />
+
                 <LinearLayout
                     android:id="@+id/llMontoTransferencia"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:layout_margin="20dp"
                     android:layout_marginTop="12dp"
                     android:orientation="vertical"
                     android:visibility="gone"
@@ -233,7 +231,7 @@
                         android:layout_height="wrap_content"
                         android:text="Monto por transferencia ($)"
                         android:textColor="@color/texto_principal"
-                        android:textSize="18sp" />
+                        android:textSize="15sp" />
 
                     <com.google.android.material.textfield.TextInputLayout
                         android:id="@+id/tilMontoTransferencia"
@@ -261,7 +259,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
         android:backgroundTint="@color/verde_primario"
+        android:clickable="false"
         android:text="FINALIZAR VIAJE"
-        app:cornerRadius="8dp"
-        android:clickable="false"/>
+        app:cornerRadius="8dp" />
 </LinearLayout>

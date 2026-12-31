@@ -24,6 +24,7 @@ import com.example.renecarreras.utils.configurarBtnBack
 import com.example.renecarreras.utils.formatearFechaHora
 import com.example.renecarreras.utils.formatearHora
 import com.example.renecarreras.utils.parsearFecha
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textfield.TextInputEditText
 
 class CierreViajeActivity : AppCompatActivity() {
@@ -31,10 +32,9 @@ class CierreViajeActivity : AppCompatActivity() {
     private val dbHelper by lazy { DbHelperObject.get(this) }
     private val servicio by lazy { ViajeServicio(ViajeRepositorio(dbHelper)) }
     private val servicioPago by lazy { PagoServicio(PagoRepositorio(dbHelper)) }
-    private  var idViaje: Long = 0L
-    private var datoPrecio: Int? = 0
+    private var idViaje: Long = 0L
     private var kmInicio: Double = 0.0
-    private  var horaSalida : String =""
+    private var horaSalida: String = ""
     private var esPersonal: Boolean = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -52,7 +52,7 @@ class CierreViajeActivity : AppCompatActivity() {
         val nuevoViaje = servicio.obtenerViajeEnCurso()
         esPersonal = nuevoViaje?.cliente == null
 
-        if(nuevoViaje != null) {
+        if (nuevoViaje != null) {
             idViaje = nuevoViaje.idViaje
             kmInicio = nuevoViaje.kmInicio
             horaSalida = formatearHora(parsearFecha(nuevoViaje.horarioSalida))
@@ -60,7 +60,7 @@ class CierreViajeActivity : AppCompatActivity() {
             datosViaje.text =
                 "${nuevoViaje.cliente?.nombre ?: "Viaje Personal"}  - Salida: ${horaSalida} \n Km Inicio: ${kmInicio}"
 
-            if(esPersonal) {
+            if (esPersonal) {
                 precio.setText("0")
                 precio.isEnabled = false
             }
@@ -76,10 +76,12 @@ class CierreViajeActivity : AppCompatActivity() {
                     formaPago.visibility = View.GONE
                     cajaMensaje.visibility = View.GONE
                 }
+
                 hayDatos -> {
                     formaPago.visibility = View.VISIBLE
                     cajaMensaje.visibility = View.GONE
                 }
+
                 else -> {
                     formaPago.visibility = View.GONE
                     cajaMensaje.visibility = View.VISIBLE
@@ -90,119 +92,117 @@ class CierreViajeActivity : AppCompatActivity() {
         kmLlegada.doAfterTextChanged { cambiar() }
         precio.doAfterTextChanged { cambiar() }
 
+        val checkEfectivo = findViewById<CheckBox>(R.id.cbEfectivo)
+        val checkTransf = findViewById<CheckBox>(R.id.cbTransferencia)
+        val opcionEfectivo = findViewById<LinearLayout>(R.id.llMontoEfectivo)
+        val opcionTransf = findViewById<LinearLayout>(R.id.llMontoTransferencia)
+        val datoEfectivo = findViewById<TextInputEditText>(R.id.etMontoEfectivo)
+        val datoTransf = findViewById<TextInputEditText>(R.id.etMontoTransferencia)
+
+        opcionEfectivo.isVisible = checkEfectivo.isChecked
+        opcionTransf.isVisible = checkTransf.isChecked
+
+
+        fun actualizarBoton() {
+            btnFinalizar.text =
+                if (checkEfectivo.isChecked || checkTransf.isChecked) "Pagar Viaje"
+                else "Finalizar Viaje"
+        }
+
+        checkEfectivo.setOnCheckedChangeListener { _, marcado ->
+            opcionEfectivo.isVisible = marcado
+            actualizarBoton()
+        }
+        checkTransf.setOnCheckedChangeListener { _, marcado ->
+            opcionTransf.isVisible = marcado
+            actualizarBoton()
+        }
+
         btnFinalizar.setOnClickListener {
+            val km = kmLlegada.text.toString().trim().toDoubleOrNull()
+            val valor = if (esPersonal) 0 else precio.text.toString().trim().toIntOrNull()
 
-            val datoKmLlegada = kmLlegada.text.toString().trim().toDoubleOrNull()
-            datoPrecio = if(esPersonal) 0 else precio.text.toString().trim().toIntOrNull()
-            val horarioLLegada = formatearFechaHora()
-
-            if (datoKmLlegada == null || datoPrecio == null) {
+            if (km == null || valor == null) {
                 cajaMensaje.visibility = View.VISIBLE
                 return@setOnClickListener
             }
-
-            if (datoKmLlegada <= kmInicio) {
-                kmLlegada.error = "El km de llegada no puede ser menor al de salida"
+            if (km <= kmInicio) {
+                kmLlegada.error = "El km de llegada debe ser mayor al de salida"
                 return@setOnClickListener
             }
 
-            cajaMensaje.visibility = View.GONE
+            val pagos = mutableListOf<PagoViaje>()
 
-           servicio.finalizarViaje(
-                idViaje = idViaje,
-                kmLlegada = datoKmLlegada,
-                horarioLlegada = horarioLLegada,
-                precio = datoPrecio
-            )
+            fun agregarPago(
+                check: CheckBox,
+                campo: TextInputEditText,
+                metodo: MetodoPago
+            ): Boolean {
+                campo.error = null
+                if (!check.isChecked) return true
 
-            if(esPersonal) {
-                formaPago.visibility = View.GONE
-
-                Toast.makeText(this, "Viaje personal registrado,  precio $0", Toast.LENGTH_LONG).show()
-
-                val intent = Intent(this, MenuActivity::class.java)
-                startActivity(intent)
-                finish()
-                return@setOnClickListener
-            }
-
-            btnFinalizar.text = "Pagar Viaje"
-
-            val checkEfectivo = findViewById<CheckBox>(R.id.cbEfectivo)
-            val checkTransf = findViewById<CheckBox>(R.id.cbTransferencia)
-            val opcionEfectivo = findViewById<LinearLayout>(R.id.llMontoEfectivo)
-            val opcionTransf = findViewById<LinearLayout>(R.id.llMontoTransferencia)
-            val datoEfectivo = findViewById<TextInputEditText>(R.id.etMontoEfectivo)
-            val datoTransf = findViewById<TextInputEditText>(R.id.etMontoTransferencia)
-
-            opcionEfectivo.isVisible = checkEfectivo.isChecked
-            opcionTransf.isVisible = checkTransf.isChecked
-
-            checkEfectivo.setOnCheckedChangeListener { _, marcado ->
-                opcionEfectivo.isVisible = marcado
-            }
-            checkTransf.setOnCheckedChangeListener { _, marcado ->
-                opcionTransf.isVisible = marcado
-            }
-
-            btnFinalizar.setOnClickListener {
-                val pagos = mutableListOf<PagoViaje>()
-
-                fun agregarPago(
-                    check: CheckBox,
-                    campo: TextInputEditText,
-                    metodo: MetodoPago,
-                    pagos: MutableList<PagoViaje>
-                ): Boolean {
-                    campo.error = null
-                    if (!check.isChecked) return true
-
-                    val monto = campo.text.toString().trim().toIntOrNull()
-
-                    if (monto == null || monto <= 0) {
-                        campo.error = "Debes ingresar un monto mayor a 0"
-                        return false
-                    }
-                    pagos.add(
-                        PagoViaje(
-                            idViaje = idViaje,
-                            metodo = metodo,
-                            fechaPago = formatearFechaHora(),
-                            monto = monto
-                        )
-                    )
-                    return true
+                val monto = campo.text.toString().trim().toIntOrNull()
+                if (monto == null || monto <= 0) {
+                    campo.error = "Debes ingresar un monto mayor a 0"
+                    return false
                 }
+                pagos.add(
+                    PagoViaje(
+                        idViaje = idViaje, metodo = metodo,
+                        fechaPago = formatearFechaHora(), monto = monto
+                    )
+                )
+                return true
+            }
 
-                val efectivoOk =
-                    agregarPago(checkEfectivo, datoEfectivo, MetodoPago(1, "Efectivo"), pagos)
-                val transfOk =
-                    agregarPago(checkTransf, datoTransf, MetodoPago(2, "Transferencia"), pagos)
-
+            if (!esPersonal) {
+                val efectivoOk = agregarPago(checkEfectivo, datoEfectivo, MetodoPago(1, "Efectivo"))
+                val transfOk = agregarPago(checkTransf, datoTransf, MetodoPago(2, "Transferencia"))
                 if (!efectivoOk || !transfOk) return@setOnClickListener
+            }
 
+            fun cerrarViaje() {
+                servicio.finalizarViaje(
+                    idViaje = idViaje,
+                    kmLlegada = km,
+                    horarioLlegada = formatearFechaHora(),
+                    precio = valor
+                )
 
                 if (pagos.isNotEmpty()) {
                     try {
                         val viaje = servicio.obtenerViaje(idViaje)
-
                         if (viaje == null) {
                             Toast.makeText(this, "No hay viaje", Toast.LENGTH_SHORT).show()
-                            return@setOnClickListener
+                            return
                         }
-
                         servicioPago.registrarPago(pagos, viaje)
                     } catch (e: IllegalArgumentException) {
                         Toast.makeText(this, e.message, Toast.LENGTH_LONG).show()
-                        return@setOnClickListener
+                        return
                     }
                 }
-                val intent = Intent(this, MenuActivity::class.java)
-                startActivity(intent)
-                finish()
 
+                if (esPersonal) {
+                    Toast.makeText(this, "Viaje personal registrado, precio $0", Toast.LENGTH_LONG)
+                        .show()
+                }
+                startActivity(Intent(this, MenuActivity::class.java))
+                finish()
             }
 
+            if (!esPersonal && pagos.isEmpty()) {
+                MaterialAlertDialogBuilder(
+                    this,
+                    R.style.ThemeOverlay_App_MaterialAlertDialog_FullWidthButtons
+                )
+                    .setMessage("¿El viaje quedará pendiente de pago (por cobrar)?")
+                    .setNegativeButton("Cancelar", null)
+                    .setPositiveButton("Queda pendiente") { _, _ -> cerrarViaje() }
+                    .show()
+            } else {
+                cerrarViaje()
+            }
         }
     }
 }

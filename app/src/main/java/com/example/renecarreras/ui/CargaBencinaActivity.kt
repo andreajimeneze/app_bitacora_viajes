@@ -41,7 +41,7 @@ class CargaBencinaActivity : AppCompatActivity() {
         var litros = 0.0
         val datoPrecioLitro = findViewById<AutoCompleteTextView>(R.id.datoPrecioLitro)
         val datoMontoCarga = findViewById<AutoCompleteTextView>(R.id.datoMontoCarga)
-        val datoKmProximaCarga = findViewById<AutoCompleteTextView>(R.id.datoProximaCarga)
+        val datoKmPorLitro = findViewById<AutoCompleteTextView>(R.id.datoKmPorLitro)
         val cajaMensaje = findViewById<LinearLayout>(R.id.cajaMensaje)
         val mensaje = findViewById<TextView>(R.id.tvMensaje)
         val mensajeKmLt = findViewById<TextView>(R.id.tvMensajeKmLt)
@@ -51,23 +51,24 @@ class CargaBencinaActivity : AppCompatActivity() {
 
             val precio = datoPrecioLitro.text.toString().trim().toIntOrNull()
             val montoCarga = datoMontoCarga.text.toString().trim().toIntOrNull()
-            var proximaCarga = datoKmProximaCarga.text.toString().trim().toIntOrNull()
+            var kmPorLitro = datoKmPorLitro.text.toString().trim().toDoubleOrNull()
 
             val hayDatos =
-                datoPrecioLitro.text.isNotBlank() || datoMontoCarga.text.isNotBlank() || datoKmProximaCarga.text.isNotBlank()
+                datoPrecioLitro.text.isNotBlank() || datoMontoCarga.text.isNotBlank() || datoKmPorLitro.text.isNotBlank()
 
             if (!hayDatos) {
                 cajaMensaje.visibility = View.GONE
                 mensajeKmLt.visibility = View.GONE
 
             } else {
-                if (montoCarga != null && montoCarga > 0 && precio != null && precio > 0 && proximaCarga != null) {
-                    val kmPorMil = proximaCarga.toDouble() / montoCarga * 1000
-                    litros = montoCarga.toDouble() / precio
+                if (montoCarga != null && montoCarga > 0 && precio != null && precio > 0 && kmPorLitro != null) {
+                    litros = montoCarga.toDouble() / precio 
+                    val proximaCarga = litros  * kmPorLitro
+
 
                     mostrarMensaje(
                         mensajeKmLt,
-                        "Estimado: ${"%.2f".format(kmPorMil)} km por litro.\nPuedes modificarlo."
+                        "Próxima carga estimada: ${"%.2f".format(proximaCarga)} km (Odómetro).\nPuedes modificarlo."
                     )
                     mostrarMensaje(mensaje, "Recuerda volver el odómetro a 0.")
                     configurarContenedorMensaje(cajaMensaje, R.drawable.card_message_principal)
@@ -77,12 +78,12 @@ class CargaBencinaActivity : AppCompatActivity() {
 
         datoPrecioLitro.doAfterTextChanged { calcular() }
         datoMontoCarga.doAfterTextChanged { calcular() }
-        datoKmProximaCarga.doAfterTextChanged { calcular() }
+        datoKmPorLitro.doAfterTextChanged { calcular() }
 
         btnCarga.setOnClickListener {
             val precio = datoPrecioLitro.text.toString().trim().toIntOrNull()
             val montoCarga = datoMontoCarga.text.toString().trim().toIntOrNull()
-            val proximaCarga = datoKmProximaCarga.text.toString().trim().toIntOrNull()
+            val proximaCarga = datoKmPorLitro.text.toString().trim().toIntOrNull()
 
             if (precio == null && montoCarga == null) {
                 mostrarMensaje(mensaje, "Debe ingresar precio y monto de carga")

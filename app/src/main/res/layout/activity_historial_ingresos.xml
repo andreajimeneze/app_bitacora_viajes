@@ -51,6 +51,7 @@
         android:padding="16dp">
 
         <TextView
+            android:id="@+id/tvTituloFacturado"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Facturado mes"
@@ -72,7 +73,7 @@
             android:layout_marginTop="16dp"
             android:textSize="18sp"
             android:textStyle="bold"
-            tools:text="Cobrado $ 84.000" />
+            tools:text="Cobrado $ 0" />
 
         <LinearLayout
             android:layout_width="match_parent"

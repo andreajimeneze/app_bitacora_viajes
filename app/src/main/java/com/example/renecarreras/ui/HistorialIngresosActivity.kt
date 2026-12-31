@@ -56,6 +56,7 @@ class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<ResumenDi
         porCobrar = findViewById(R.id.tvPorCobrar)
         resumenDiario = findViewById(R.id.rvResumen)
         sinData = findViewById(R.id.tvSinData)
+        val tituloFacturado = findViewById<TextView>(R.id.tvTituloFacturado)
         val cajaPorCobrar = findViewById<LinearLayout>(R.id.cajaPorCobrar)
         resumenDiario.layoutManager = LinearLayoutManager(this)
 
@@ -68,8 +69,9 @@ class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<ResumenDi
         val resultadoAnual = servicio.obtenerIngresoAnual(anio.toString())
 
         if(resultadoAnual != null) {
+            tituloFacturado.setText("Facturado Año")
             tvFacturado.mostrarMonto(resultadoAnual.facturado)
-            tvCobrado.mostrarMonto(resultadoAnual.cobrado)
+            tvCobrado.text = resultadoAnual.textoCobrado
             tvEfectivo.mostrarMonto(resultadoAnual.efectivo)
             tvTransferencia.mostrarMonto(resultadoAnual.transferencia)
             porCobrar.mostrarMonto(resultadoAnual.porCobrar)
@@ -88,6 +90,7 @@ class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<ResumenDi
             val ingresoMensual = servicio.obtenerIngresoMensual(mes)
 
             if(ingresoMensual != null) {
+                tituloFacturado.setText("Facturado Mes")
                 tvFacturado.mostrarMonto(ingresoMensual.facturado)
                 tvCobrado.mostrarMonto(ingresoMensual.cobrado)
                 tvEfectivo.mostrarMonto(ingresoMensual.efectivo )
@@ -105,7 +108,6 @@ class HistorialIngresosActivity : AppCompatActivity(), OnItemInterface<ResumenDi
                     mostrarIngresoDia()
                 }
             }
-
         }
     }
 

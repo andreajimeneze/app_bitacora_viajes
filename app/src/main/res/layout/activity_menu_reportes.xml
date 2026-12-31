@@ -27,36 +27,46 @@
         android:textColor="@color/texto_principal"/>
 
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginHorizontal="20dp"
         android:orientation="vertical"
-        android:layout_gravity="center"
+        android:gravity="center"
         android:layout_marginTop="100dp">
 
         <Button
             android:id="@+id/btnInicioViajes"
-            android:layout_width="250sp"
-            android:layout_height="45sp"
-            android:layout_marginBottom="15sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
             app:cornerRadius="8dp"
-            android:text="VIAJES"
+            android:text="INGRESOS"
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
             android:id="@+id/btnClientes"
-            android:layout_width="250sp"
-            android:layout_height="45sp"
-            android:layout_marginBottom="15sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
             app:cornerRadius="8dp"
             android:text="CLIENTES"
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
             android:id="@+id/btnBencina"
-            android:layout_width="250sp"
-            android:layout_height="45sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
             app:cornerRadius="8dp"
             android:text="BENCINA"
+            android:backgroundTint="@color/verde_primario"/>
+
+        <Button
+            android:id="@+id/btnUtilidades"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cornerRadius="8dp"
+            android:text="GENERAL"
             android:backgroundTint="@color/verde_primario"/>
 
     </LinearLayout>
