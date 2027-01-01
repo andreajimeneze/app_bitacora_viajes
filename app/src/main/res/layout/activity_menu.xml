@@ -6,28 +6,28 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:layout_margin="20sp"
+    android:layout_margin="20dp"
     tools:context=".ui.MenuActivity">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:layout_marginTop="20sp"
+        android:layout_marginTop="20dp"
         android:text="Menú Principal"
         android:textSize="24sp"
         android:textStyle="bold"
         android:textColor="@color/texto_principal"/>
 
     <LinearLayout
-        android:id="@+id/llAlertaBencina"
+        android:id="@+id/cajaAlertaBencina"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="20dp"
         android:layout_marginTop="20dp"
         android:background="@drawable/card_border_rounded"
         android:orientation="vertical"
-        android:visibility="visible">
+        android:visibility="gone">
 
         <LinearLayout
             android:layout_width="300dp"
@@ -45,7 +45,7 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Para carga \nde combustible"
+                    android:text="Para carga de \ncombustible"
                     android:textSize="18sp" />
             </LinearLayout>
 
@@ -100,57 +100,63 @@
 
         </LinearLayout>
     </LinearLayout>
-    
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:id="@+id/cajaMenu"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:layout_marginTop="20sp"
-        android:layout_gravity="center">
+        android:layout_margin="20dp"
+        android:gravity="center">
 
         <Button
             android:id="@+id/btnInicioViajes"
-            android:layout_width="250sp"
-            android:layout_height="45sp"
-            android:layout_marginBottom="15sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
             app:cornerRadius="8dp"
             android:text="INICIAR VIAJE"
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
             android:id="@+id/btnCierreViaje"
-            android:layout_width="250sp"
-            android:layout_height="45sp"
-            android:layout_marginBottom="15sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
             app:cornerRadius="8dp"
             android:text="FINALIZAR VIAJE"
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
             android:id="@+id/btnBencina"
-            android:layout_width="250sp"
-            android:layout_height="45sp"
-            android:layout_marginBottom="15sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
             app:cornerRadius="8dp"
             android:text="CARGA BENCINA"
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
             android:id="@+id/btnClientes"
-            android:layout_width="250sp"
-            android:layout_height="45sp"
-            android:layout_marginBottom="15sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
             app:cornerRadius="8dp"
             android:text="REGISTRAR CLIENTE"
             android:backgroundTint="@color/verde_primario"/>
 
         <Button
             android:id="@+id/btnReportes"
-            android:layout_width="250sp"
-            android:layout_height="45sp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="15dp"
             app:cornerRadius="8dp"
             android:text="REPORTES"
             android:backgroundTint="@color/verde_primario"/>
     </LinearLayout>
+    </ScrollView>
 
 </LinearLayout>

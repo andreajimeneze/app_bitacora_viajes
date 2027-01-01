@@ -13,6 +13,7 @@ data class CargaBencina(
         .toBigDecimal()
         .setScale(2, RoundingMode.DOWN)
         .toDouble()
+
     override val fecha: String
         get() = fechaHora
     override val monto: Int

@@ -1,6 +1,5 @@
 package com.example.renecarreras.ui
 
-import android.annotation.SuppressLint
 import android.content.Intent
 import android.graphics.Rect
 import android.os.Bundle
@@ -30,7 +29,6 @@ import com.example.renecarreras.servicios.ClienteServicio
 import com.example.renecarreras.servicios.ViajeServicio
 import com.example.renecarreras.utils.configurarBtnBack
 import com.example.renecarreras.utils.formatearFechaHora
-import org.w3c.dom.Text
 
 class InicioViajeActivity : AppCompatActivity() {
 
@@ -58,6 +56,9 @@ class InicioViajeActivity : AppCompatActivity() {
             insets
         }
 
+        val prefs = getSharedPreferences("datos_carga", MODE_PRIVATE)
+        val proximaCarga = prefs.getFloat("proxima_carga", 0f)
+
         val kmInicio = findViewById<AutoCompleteTextView>(R.id.autoKmInicio)
         val checkPersonal = findViewById<CheckBox>(R.id.cbViajePersonal)
         val cajaMensaje = findViewById<LinearLayout>(R.id.cajaMensaje)
@@ -67,7 +68,6 @@ class InicioViajeActivity : AppCompatActivity() {
 
         val clientes = servicioCliente.obtenerClientes()
 
-        Log.d("CLIENTES", "Cantidad: ${clientes.size}")
 
         val arrayAdapter = ArrayAdapter(this, R.layout.item_dropdown, clientes )
         val dropdownClientes = findViewById<AutoCompleteTextView>(R.id.autoClientes)
@@ -96,7 +96,12 @@ class InicioViajeActivity : AppCompatActivity() {
             } else false
         }
 
-        servicioViaje.obtenerKmOdometro()?.let { kmInicio.setText(it.toString()) }
+        val odometro = servicioViaje.obtenerKmOdometro()
+
+        if(odometro != null) {
+            val km = if(odometro > proximaCarga) 0 else odometro
+            kmInicio.setText(km.toString())
+        }
 
         btnGuardar.setOnClickListener {
             val datoKmInicio = kmInicio.text.toString().trim().replace(',', '.').toDoubleOrNull()

@@ -3,6 +3,7 @@ package com.example.renecarreras.ui
 import android.annotation.SuppressLint
 import android.content.Intent
 import android.os.Bundle
+import android.util.Log
 import android.view.View
 import android.widget.AutoCompleteTextView
 import android.widget.Button
@@ -21,10 +22,12 @@ import com.example.renecarreras.servicios.BencinaServicio
 import com.example.renecarreras.utils.configurarBtnBack
 import com.example.renecarreras.utils.configurarContenedorMensaje
 import com.example.renecarreras.utils.mostrarMensaje
+import androidx.core.content.edit
 
 class CargaBencinaActivity : AppCompatActivity() {
     private val dbHelper by lazy { DbHelperObject.get(this) }
     private val servicio by lazy { BencinaServicio(BencinaRepositorio(dbHelper)) }
+    private var proximaCarga: Double = 0.0
 
     @SuppressLint("ResourceAsColor")
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -63,12 +66,11 @@ class CargaBencinaActivity : AppCompatActivity() {
             } else {
                 if (montoCarga != null && montoCarga > 0 && precio != null && precio > 0 && kmPorLitro != null) {
                     litros = montoCarga.toDouble() / precio 
-                    val proximaCarga = litros  * kmPorLitro
-
+                    proximaCarga = litros  * kmPorLitro
 
                     mostrarMensaje(
                         mensajeKmLt,
-                        "Próxima carga estimada: ${"%.2f".format(proximaCarga)} km (Odómetro).\nPuedes modificarlo."
+                        "Próxima carga estimada: ${"%.2f".format(proximaCarga)} km \n(Odómetro).Puedes modificarlo."
                     )
                     mostrarMensaje(mensaje, "Recuerda volver el odómetro a 0.")
                     configurarContenedorMensaje(cajaMensaje, R.drawable.card_message_principal)
@@ -83,7 +85,7 @@ class CargaBencinaActivity : AppCompatActivity() {
         btnCarga.setOnClickListener {
             val precio = datoPrecioLitro.text.toString().trim().toIntOrNull()
             val montoCarga = datoMontoCarga.text.toString().trim().toIntOrNull()
-            val proximaCarga = datoKmPorLitro.text.toString().trim().toIntOrNull()
+            datoKmPorLitro.text.toString().trim().toFloat()
 
             if (precio == null && montoCarga == null) {
                 mostrarMensaje(mensaje, "Debe ingresar precio y monto de carga")
@@ -94,10 +96,13 @@ class CargaBencinaActivity : AppCompatActivity() {
                 val ok = servicio.cargarBencina(precio, montoCarga)
 
                 if (ok) {
+                    val prefs = getSharedPreferences("datos_carga", MODE_PRIVATE)
+
+                    prefs.edit {
+                        putFloat("proxima_carga", proximaCarga.toFloat())
+                    }
                     Toast.makeText(this, "Carga registrada OK", Toast.LENGTH_SHORT).show()
                     val intent = Intent(this, MenuActivity::class.java)
-                    intent.putExtra("proxima_carga", proximaCarga)
-                    intent.putExtra("litros",litros)
                     startActivity(intent)
                 }
             }

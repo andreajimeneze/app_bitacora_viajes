@@ -13,62 +13,64 @@
     <include
         layout="@layout/view_btn_back"
         android:layout_width="40dp"
-        android:layout_height="40dp"
-        />
+        android:layout_height="40dp" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center"
-        android:layout_marginTop="20dp"
         android:text="Reportes"
+        android:textColor="@color/texto_principal"
         android:textSize="24sp"
-        android:textStyle="bold"
-        android:textColor="@color/texto_principal"/>
+        android:textStyle="bold" />
 
-    <LinearLayout
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="20dp"
-        android:orientation="vertical"
-        android:gravity="center"
-        android:layout_marginTop="100dp">
+        android:layout_height="wrap_content">
 
-        <Button
-            android:id="@+id/btnInicioViajes"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="15dp"
-            app:cornerRadius="8dp"
-            android:text="INGRESOS"
-            android:backgroundTint="@color/verde_primario"/>
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="100dp"
+            android:gravity="center"
+            android:orientation="vertical">
 
-        <Button
-            android:id="@+id/btnClientes"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="15dp"
-            app:cornerRadius="8dp"
-            android:text="CLIENTES"
-            android:backgroundTint="@color/verde_primario"/>
+            <Button
+                android:id="@+id/btnInicioViajes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="15dp"
+                android:backgroundTint="@color/verde_primario"
+                android:text="INGRESOS"
+                app:cornerRadius="8dp" />
 
-        <Button
-            android:id="@+id/btnBencina"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="15dp"
-            app:cornerRadius="8dp"
-            android:text="BENCINA"
-            android:backgroundTint="@color/verde_primario"/>
+            <Button
+                android:id="@+id/btnClientes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="15dp"
+                android:backgroundTint="@color/verde_primario"
+                android:text="CLIENTES"
+                app:cornerRadius="8dp" />
 
-        <Button
-            android:id="@+id/btnUtilidades"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cornerRadius="8dp"
-            android:text="GENERAL"
-            android:backgroundTint="@color/verde_primario"/>
+            <Button
+                android:id="@+id/btnBencina"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="15dp"
+                android:backgroundTint="@color/verde_primario"
+                android:text="BENCINA"
+                app:cornerRadius="8dp" />
 
-    </LinearLayout>
+            <Button
+                android:id="@+id/btnUtilidades"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/verde_primario"
+                android:text="GENERAL"
+                app:cornerRadius="8dp" />
 
+        </LinearLayout>
+    </ScrollView>
 </LinearLayout>
